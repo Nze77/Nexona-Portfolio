@@ -182,10 +182,25 @@ export default function ContactOverlay({
                     fontWeight: 800,
                     fontSize: 'clamp(1.6rem, 3.5vw, 2.2rem)',
                     lineHeight: 1.1,
-                    margin: '0.6rem 0 1.75rem',
+                    margin: '0.6rem 0 0.75rem',
                 }}>
                     {heading}
                 </h3>
+                <p style={{
+                    fontFamily: INTER,
+                    fontSize: '0.9rem',
+                    fontWeight: 500,
+                    margin: '0 0 1.75rem',
+                    opacity: 0.75,
+                }}>
+                    Or call us at{' '}
+                    <a
+                        href="tel:+919082207416"
+                        style={{ color: DARK, fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: 3 }}
+                    >
+                        +91 90822 07416
+                    </a>
+                </p>
 
                 {status === 'success' ? (
                     <motion.div
