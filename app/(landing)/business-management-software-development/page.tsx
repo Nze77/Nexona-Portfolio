@@ -581,7 +581,7 @@ export default function BusinessManagementSoftwarePage() {
                             },
                             {
                                 title: 'Custom Dashboard Development',
-                                desc: <>Live operational dashboards built on the same database the business runs on, so nothing is a stale export — see the <Link href="/projects/profit-dashboard" style={inlineLink}>profit dashboard</Link>. Pairs well with the <Link href="/customer-retention-management-software" style={inlineLink}>retention side</Link> when churn is the number you actually watch.</>,
+                                desc: <>Live operational dashboards built on the same database the business runs on, so nothing is a stale export — see the <Link href="/projects/profit-dashboard" style={inlineLink}>profit dashboard</Link>. The gaming cafe version, with busiest hours and top games by hours played, runs at <Link href="/projects/checkpoint-cafe" style={inlineLink}>Checkpoint Cafe</Link> in Kharghar. Pairs well with the <Link href="/customer-retention-management-software" style={inlineLink}>retention side</Link> when churn is the number you actually watch.</>,
                                 img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80'
                             },
                             {

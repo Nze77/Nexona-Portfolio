@@ -845,6 +845,24 @@ export default function NaviMumbaiSoftwarePage() {
                         </p>
                         <ClutchRating color={SAND} />
                     </motion.div>
+
+                    {/* Named local proof. Facts match /gaming-cafe-management-software
+                        and /projects/checkpoint-cafe word for word. */}
+                    <div style={{ marginTop: '4rem', paddingTop: '3rem', borderTop: `1px solid rgba(232,223,211,0.15)`, maxWidth: '820px' }}>
+                        <p style={{ fontFamily: INTER, fontSize: '0.85rem', letterSpacing: '0.2em', textTransform: 'uppercase', opacity: 0.6, fontWeight: 700, margin: '0 0 1rem 0' }}>
+                            Closer to home · Sector 20, Kharghar
+                        </p>
+                        <h3 style={{ fontFamily: "var(--font-montserrat), sans-serif", fontSize: 'clamp(1.4rem, 2.6vw, 2rem)', fontWeight: 800, textTransform: 'uppercase', lineHeight: 1.1, margin: 0 }}>
+                            Checkpoint Cafe: floor utilisation from 40% to 70%+
+                        </h3>
+                        <p style={{ fontFamily: INTER, opacity: 0.8, lineHeight: 1.8, fontSize: '1.05rem', marginTop: '1.25rem' }}>
+                            A gaming cafe in Kharghar that ran its PS5, PC and Xbox floor on Google Sheets. We built them{' '}
+                            <Link href="/gaming-cafe-management-software" style={inlineLink}>gaming cafe management software</Link>{' '}
+                            with live station timers, billing by time, players, controllers and game, snacks on the
+                            station&apos;s tab, and analytics that finally showed the quiet hours. Better offers followed.{' '}
+                            <Link href="/projects/checkpoint-cafe" style={inlineLink}>The Checkpoint Cafe project</Link>.
+                        </p>
+                    </div>
                 </div>
             </section>
 

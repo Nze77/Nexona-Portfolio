@@ -951,6 +951,85 @@ export const LANDING_PAGES: LandingPage[] = [
         ],
     },
     {
+        // Owns the "gaming cafe management software" cluster (primary, 70/mo IN,
+        // +467% YoY) plus "gaming cafe software" (90/mo), gaming cafe billing /
+        // POS, PS5 and console lounge, PC/esports/cyber cafe, VR arena, sim racing
+        // and gaming zone software. custom-gym-management-software keeps turf and
+        // court booking. Volumes: Google Keyword Planner, India, Nov 2025–Oct 2026.
+        // Price: none, user rule 2026-12-09 ("built for you" pitch). No negatives
+        // about what the build lacks. Proof: Checkpoint Cafe, Kharghar (user-
+        // supplied facts + public/checkpoint screenshots only). No `software`
+        // node: that needs an approved startingPrice.
+        slug: 'gaming-cafe-management-software',
+        footerGroup: 'solutions',
+        title: 'Gaming Cafe Management Software for PS5, PC & VR | Nexona Labs',
+        description:
+            'Gaming cafe management software, custom-built for PS5, PC, VR and sim lounges in India. Billing, snacks, bookings. Checkpoint Cafe: floor use 40% → 70%+.',
+        priority: 0.9,
+        navLabel: 'Gaming Cafe Software',
+        updated: '2026-12-09',
+        keywords: [
+            'gaming cafe management software',
+            'gaming cafe software',
+            'gaming cafe software India',
+            'custom gaming cafe software',
+            'gaming cafe billing software',
+            'gaming cafe POS software',
+            'PS5 gaming cafe software',
+            'PlayStation cafe software',
+            'console gaming lounge management software',
+            'gaming lounge management software',
+            'gaming zone management software',
+            'gaming center management software',
+            'esports cafe management software',
+            'cyber cafe management software',
+            'VR arena management software',
+            'sim racing centre software',
+            'gaming cafe booking software',
+            'gaming cafe management software price India',
+            'free gaming cafe software',
+        ],
+        og: {
+            image: '/checkpoint/checkpoint-og.jpg',
+            title: 'Gaming Cafe Management Software for PS5, PC & VR | Nexona Labs',
+            description:
+                'Session billing, snacks, bookings and analytics, custom-built for your floor. Checkpoint Cafe in Kharghar went from 40% to 70%+ floor utilisation.',
+        },
+        business: {
+            areaServedCity: 'Mumbai',
+            alsoServed: ['Navi Mumbai', 'Thane', 'India'],
+            serviceType: [
+                'Gaming Cafe Management Software Development',
+                'Gaming Cafe POS & Billing Software',
+                'PS5 & Console Lounge Software',
+                'Esports & PC Gaming Cafe Software',
+                'VR Arena & Sim Racing Centre Software',
+            ],
+        },
+        mentions: [
+            {
+                '@type': 'EntertainmentBusiness',
+                name: 'Checkpoint Cafe',
+                address: {
+                    '@type': 'PostalAddress',
+                    streetAddress: 'Shop no. 8, Kesar Garden, Sector 20',
+                    addressLocality: 'Kharghar, Navi Mumbai',
+                    addressRegion: 'Maharashtra',
+                    postalCode: '410210',
+                    addressCountry: 'IN',
+                },
+            },
+            {
+                '@type': 'SoftwareApplication',
+                name: 'Checkpoint gaming cafe management system',
+                applicationCategory: 'BusinessApplication',
+                operatingSystem: 'Web',
+                description: 'Custom gaming cafe management software built for Checkpoint Cafe, Kharghar: live stations, session billing, bookings, café orders, inventory, tournaments and analytics.',
+                creator: { '@id': 'https://www.nexonalabs.com/#organization' },
+            },
+        ],
+    },
+    {
         // Owns the "distributor management system" cluster (DMS, distribution
         // management, DMS + SFA). Non-geographic. The manufacturing ERP pages
         // link here for brands that sell through distributors; they keep the

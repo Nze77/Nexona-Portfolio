@@ -2,6 +2,31 @@ import { ProjectDetail } from '../lib/types'
 
 export const PROJECT_DETAILS: ProjectDetail[] = [
     {
+        // Real client, named with permission (2026-12-09). Facts are the user's
+        // own, matching /gaming-cafe-management-software word for word: replaced
+        // Google Sheets, floor utilisation 40% → 70%+. Don't add revenue, a
+        // timeline or a quote unless the user supplies them.
+        id: 'checkpoint-cafe',
+        name: 'Checkpoint Cafe',
+        client: 'Checkpoint Cafe, Kharghar, Navi Mumbai',
+        year: '2026',
+        role: 'Custom Software Development, UI/UX Design',
+        description: 'Gaming cafe management software for Checkpoint Cafe, a gaming cafe at Shop no. 8, Kesar Garden, Sector 20, Kharghar, Navi Mumbai. They ran the floor on Google Sheets and couldn’t track much of anything, let alone build analytics. We built one web system, with desktop and phone layouts, for their PS5, PC and Xbox stations: live station timers, session billing priced by time, players, controllers and game, snacks on the station’s tab, café inventory, bookings, customers, a game library, tournaments and billing. Logging became low effort, so it actually happens. The analytics led to better offers, and floor utilisation went from 40% to more than 70%.',
+        image: '/checkpoint/checkpoint-gaming-cafe-floor-overview.webp',
+        imageAlt: 'Floor Overview of the gaming cafe management software Nexona Labs built for Checkpoint Cafe, Kharghar, with live PS5 station timers, overtime alerts, snack tabs and a station occupancy grid.',
+        seoTitle: 'Checkpoint Cafe, Kharghar: Gaming Cafe Software Case Study | Nexona',
+        seoDescription: 'How Nexona Labs replaced Google Sheets at Checkpoint Cafe, Kharghar, with custom gaming cafe software for PS5, PC and Xbox. Floor utilisation: 40% to 70%+.',
+        ogImage: '/checkpoint/checkpoint-og.jpg',
+        deliverables: ['Gaming Cafe Management Software', 'Session Billing', 'Café POS & Inventory', 'Bookings & Tournaments', 'Analytics Dashboard', 'Desktop & Phone Layouts'],
+        relatedPage: { href: '/gaming-cafe-management-software', label: 'Gaming cafe management software, built for your floor' },
+        caseStudy: {
+            images: ['/checkpoint/checkpoint-gaming-cafe-analytics.webp'],
+            imageAlts: ['Analytics screen of the Checkpoint gaming cafe software: hours played per day, gaming and café revenue breakdown, a busiest-hours chart peaking around 6 pm, and top games by hours played.'],
+            title: 'CASE STUDY: FROM GOOGLE SHEETS TO 70%+ FLOOR UTILISATION',
+            text: 'The rate at Checkpoint depends on the hour, the number of players, the controllers and the game, and all of it used to be worked out at the counter, then typed into a sheet. Now the bill works it out. Because every session and every snack gets logged without effort, the analytics are real: hours per day, busiest hours, gaming against café revenue, walk-ins, bookings and no-shows, and which games fill the seats. Better offers came out of those numbers, like the 20% happy hour from 10 am to 3 pm, and floor utilisation went from 40% to over 70%. Payments are mostly UPI and cash.',
+        },
+    },
+    {
         id: '1327',
         name: '1327',
         client: '1327',

@@ -45,3 +45,5 @@ contentwritingrules.txt
 
 # Raw Aim Fitness screenshots contain real member names and phone numbers. Never publish.
 public/gymsoftware/Screenshot*
+# Raw Checkpoint Cafe screenshots: the page serves the named .webp copies instead.
+public/checkpoint/Screenshot*

@@ -11,6 +11,7 @@ import { FAQ_ITEMS as BUSINESS_MGMT_SOFTWARE_FAQ } from '../(landing)/business-m
 import { FAQ_ITEMS as COLLEGE_ERP_FAQ } from '../(landing)/college-erp/content'
 import { FAQ_ITEMS as CRM_FAQ } from '../(landing)/customer-retention-management-software/content'
 import { FAQ_ITEMS as GYM_FAQ } from '../(landing)/custom-gym-management-software/content'
+import { FAQ_ITEMS as GAMING_CAFE_FAQ } from '../(landing)/gaming-cafe-management-software/content'
 import { FAQ_ITEMS as DMS_FAQ } from '../(landing)/distributor-management-system/content'
 import { FAQ_ITEMS as SAAS_FAQ } from '../(landing)/saas-development-services/content'
 import { FAQ_ITEMS as VOICE_FAQ } from '../(landing)/ai-voice-agent-development/content'
@@ -45,6 +46,7 @@ const FAQ_BY_SLUG: Record<string, FaqItem[]> = {
     'college-erp': COLLEGE_ERP_FAQ,
     'customer-retention-management-software': CRM_FAQ,
     'custom-gym-management-software': GYM_FAQ,
+    'gaming-cafe-management-software': GAMING_CAFE_FAQ,
     'distributor-management-system': DMS_FAQ,
     'saas-development-services': SAAS_FAQ,
     'ai-voice-agent-development': VOICE_FAQ,

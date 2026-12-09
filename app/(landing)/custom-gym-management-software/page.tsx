@@ -686,6 +686,11 @@ export default function CustomGymManagementSoftwarePage() {
                         Running something odder, like a climbing wall or a kids&rsquo; gymnastics school? Tell us what you
                         sell and how people book it.
                     </p>
+                    <p style={{ fontSize: '0.95rem', lineHeight: 1.7, opacity: 0.65, marginTop: '1rem', maxWidth: '740px' }}>
+                        Selling time on a PS5, a gaming PC or a sim rig instead of a court? That&rsquo;s our{' '}
+                        <Link href="/gaming-cafe-management-software" style={INLINE_LINK}>gaming cafe management software</Link>,
+                        built for Checkpoint Cafe in Kharghar.
+                    </p>
                     <button type="button" onClick={openContact} style={{ ...CTA, marginTop: '1.25rem' }}>
                         Tell us what you run
                     </button>

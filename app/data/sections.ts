@@ -2,6 +2,21 @@ import { SectionData } from '../lib/types'
 
 export const SECTIONS: SectionData[] = [
     {
+        // Not one of the four homepage categories (app/home/page.tsx filters to
+        // those), so this only feeds /projects, the sitemap and llms-full.txt.
+        // `style` / `parallaxY` are unused off the homepage but required by type.
+        id: 'custom-software', category: 'CUSTOM SOFTWARE', dark: false,
+        products: [
+            {
+                src: '/checkpoint/checkpoint-gaming-cafe-floor-overview.webp',
+                name: 'Checkpoint Cafe',
+                alt: 'checkpoint-cafe', style: { top: '30%', left: '10%', width: '30%', maxWidth: 420, aspectRatio: '16/9' }, parallaxY: 80,
+                description: 'Gaming cafe management software for a PS5, PC and Xbox floor in Kharghar. Floor utilisation from 40% to 70%+.',
+                link: '/projects/checkpoint-cafe'
+            },
+        ],
+    },
+    {
         id: 'fullstack', category: 'FULL STACK DEVELOPMENT', dark: false,
         products: [
             {

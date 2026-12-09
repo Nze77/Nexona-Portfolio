@@ -16,6 +16,9 @@ const KEY = 'e69bf3f700ee41ba93a51bb5a4e92228'
 
 // Pages changed with the cost guides and the DMS merge (2026-11-01).
 const DEFAULT_PATHS = [
+    // 2026-12-09: gaming cafe landing page + Checkpoint Cafe project page.
+    '/gaming-cafe-management-software',
+    '/projects/checkpoint-cafe',
     '/blogs/business-app-development-cost-in-india',
     '/blogs/ready-made-vs-custom-distributor-management-system',
     '/distributor-management-system',

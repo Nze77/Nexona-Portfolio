@@ -31,6 +31,7 @@ export default function ProjectDetailsPage({ params }: { params: Promise<{ proje
         role: detailedProject?.role || 'Creative Direction, UI/UX, Development',
         description: detailedProject?.description || 'This is a dummy description for the project. In a real-world scenario, this would contain detailed information about the project overview, the challenges faced, the solution implemented, and the final results achieved. Nexona delivered a complete digital transformation, emphasizing brand identity and seamless user interactions.',
         image: detailedProject?.image || foundSectionProduct?.src || '/logos/1327.png',
+        imageAlt: detailedProject?.imageAlt,
         deliverables: detailedProject?.deliverables || ['Web Design', 'Development', 'Brand Identity', '3D Motion'],
         landingPage: detailedProject?.landingPage,
         relatedPage: detailedProject?.relatedPage,
@@ -73,7 +74,7 @@ export default function ProjectDetailsPage({ params }: { params: Promise<{ proje
                         }}>
                             <Image
                                 src={dummyData.image}
-                                alt={dummyData.name}
+                                alt={dummyData.imageAlt || dummyData.name}
                                 fill
                                 style={{ objectFit: 'cover' }}
                                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -232,7 +233,7 @@ export default function ProjectDetailsPage({ params }: { params: Promise<{ proje
                                         }}>
                                             <Image 
                                                 src={img} 
-                                                alt={`Case Study Detail ${idx + 1}`}
+                                                alt={dummyData.caseStudy?.imageAlts?.[idx] || `Case Study Detail ${idx + 1}`}
                                                 fill
                                                 style={{ objectFit: 'cover' }}
                                             />

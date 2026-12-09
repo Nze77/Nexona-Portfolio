@@ -23,12 +23,21 @@ export interface ProjectDetail {
     role: string
     description: string
     image: string
+    /** Descriptive alt text for `image`. Falls back to the project name. */
+    imageAlt?: string
+    /** Search title / description for /projects/<id>. Fall back to a generic template. */
+    seoTitle?: string
+    seoDescription?: string
+    /** Site-relative 1200x630 share image. */
+    ogImage?: string
     deliverables: string[]
     landingPage?: string
     /** Internal page covering this kind of work, linked under the description. */
     relatedPage?: { href: string; label: string }
     caseStudy?: {
         images: string[]
+        /** Alt text per image, same order as `images`. */
+        imageAlts?: string[]
         title: string
         text: string
     }
