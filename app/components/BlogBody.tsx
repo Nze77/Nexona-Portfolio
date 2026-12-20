@@ -1,44 +1,12 @@
-import Link from 'next/link'
 import type { BlogBlock } from '../data/blogs'
 import { headingId } from '../data/blogs'
 import { DARK, HELVETICA, INTER } from '../lib/constants'
 import InlineCta from './InlineCta'
+import { Inline } from './InlineText'
 
 /* Server-rendered on purpose: the article text ships as plain HTML in the
    first response, which is what crawlers and answer engines read. No motion
    wrappers here — nothing that needs JS to become visible. */
-
-const INLINE = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g
-
-const linkStyle: React.CSSProperties = {
-    color: 'inherit',
-    textDecoration: 'underline',
-    textDecorationThickness: '1px',
-    textUnderlineOffset: '3px',
-}
-
-/** Renders the tiny inline syntax: **bold** and [text](href). */
-export function Inline({ text }: { text: string }) {
-    return (
-        <>
-            {text.split(INLINE).map((part, i) => {
-                if (part.startsWith('**') && part.endsWith('**')) {
-                    return <strong key={i} style={{ fontWeight: 700 }}>{part.slice(2, -2)}</strong>
-                }
-                const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
-                if (link) {
-                    const [, label, href] = link
-                    return href.startsWith('/') ? (
-                        <Link key={i} href={href} style={linkStyle}>{label}</Link>
-                    ) : (
-                        <a key={i} href={href} target="_blank" rel="noopener noreferrer" style={linkStyle}>{label}</a>
-                    )
-                }
-                return part
-            })}
-        </>
-    )
-}
 
 const p: React.CSSProperties = { fontSize: '1.08rem', lineHeight: 1.8, margin: '0 0 1.4rem', opacity: 0.88 }
 

@@ -469,6 +469,20 @@ export default function CustomerRetentionPage() {
                         >
                             event management software
                         </Link>
+                        . Agencies that track candidates and workers as well as clients use{' '}
+                        <Link
+                            href="/recruitment-agency-software"
+                            style={{ color: SAND, textDecoration: 'underline', textUnderlineOffset: '3px' }}
+                        >
+                            recruitment agency software
+                        </Link>{' '}
+                        or{' '}
+                        <Link
+                            href="/maid-agency-software"
+                            style={{ color: SAND, textDecoration: 'underline', textUnderlineOffset: '3px' }}
+                        >
+                            maid agency software
+                        </Link>
                         . Calling or emailing that list at volume is a build of its own:{' '}
                         <Link
                             href="/ai-voice-agent-development"

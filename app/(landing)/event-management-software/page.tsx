@@ -750,7 +750,8 @@ export default function EventManagementSoftwarePage() {
                         <Link href="/blogs/how-to-manage-and-scale-an-event-management-business" style={INLINE_LINK}>
                             how to manage and scale an event management business
                         </Link>
-                        .
+                        . Supplying the hostesses, ushers and runners yourself? Crew pay and client billing sit in our{' '}
+                        <Link href="/staffing-agency-software" style={INLINE_LINK}>event staffing software</Link>.
                     </p>
                 </div>
             </section>

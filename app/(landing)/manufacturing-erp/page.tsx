@@ -458,7 +458,9 @@ export default function ManufacturingErpPage() {
                         <Link href="/distributor-management-system" style={INLINE_LINK}>
                             custom distributor management system
                         </Link>
-                        , and it talks to the ERP directly.
+                        , and it talks to the ERP directly. Contractors on your floor? Their attendance, wages and bills
+                        are a{' '}
+                        <Link href="/staffing-agency-software" style={INLINE_LINK}>contract labour management system</Link>.
                     </p>
                 </div>
             </section>

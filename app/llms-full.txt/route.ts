@@ -22,6 +22,12 @@ import { FAQ_ITEMS as MFG_ERP_MUMBAI_FAQ } from '../(landing)/erp-systems-for-ma
 import { FAQ_ITEMS as MFG_ERP_FAQ } from '../(landing)/manufacturing-erp/content'
 import { FAQ_ITEMS as SOFTWARE_MUMBAI_FAQ } from '../(landing)/software-development-agency-mumbai/content'
 import { FAQ_ITEMS as SOFTWARE_NAVI_MUMBAI_FAQ } from '../(landing)/software-development-company-in-navi-mumbai/content'
+import { FAQ_ITEMS as RECRUITMENT_AGENCY_FAQ } from '../(landing)/recruitment-agency-software/content'
+import { FAQ_ITEMS as OVERSEAS_RECRUITMENT_FAQ } from '../(landing)/overseas-recruitment-agency-software/content'
+import { FAQ_ITEMS as HOME_HEALTHCARE_FAQ } from '../(landing)/home-healthcare-software/content'
+import { FAQ_ITEMS as MAID_AGENCY_FAQ } from '../(landing)/maid-agency-software/content'
+import { FAQ_ITEMS as STAFFING_AGENCY_FAQ } from '../(landing)/staffing-agency-software/content'
+import { FAQ_ITEMS as PLACEMENT_MUMBAI_FAQ } from '../(landing)/placement-agency-software-mumbai/content'
 
 /**
  * /llms-full.txt — the same map as /llms.txt, but with the content INLINED
@@ -57,6 +63,12 @@ const FAQ_BY_SLUG: Record<string, FaqItem[]> = {
     'manufacturing-erp': MFG_ERP_FAQ,
     'software-development-agency-mumbai': SOFTWARE_MUMBAI_FAQ,
     'software-development-company-in-navi-mumbai': SOFTWARE_NAVI_MUMBAI_FAQ,
+    'recruitment-agency-software': RECRUITMENT_AGENCY_FAQ,
+    'overseas-recruitment-agency-software': OVERSEAS_RECRUITMENT_FAQ,
+    'home-healthcare-software': HOME_HEALTHCARE_FAQ,
+    'maid-agency-software': MAID_AGENCY_FAQ,
+    'staffing-agency-software': STAFFING_AGENCY_FAQ,
+    'placement-agency-software-mumbai': PLACEMENT_MUMBAI_FAQ,
 }
 
 export function GET() {

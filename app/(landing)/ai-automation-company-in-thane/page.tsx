@@ -570,7 +570,7 @@ export default function AiAutomationCompanyInThanePage() {
                             {
                                 where: 'Majiwada, Manpada, Hiranandani Estate',
                                 what: 'Clinics, institutes, professional services',
-                                body: <>Intake, appointments, fee and renewal cycles, reminders. The education version of this is covered on our <Link href="/college-erp" style={inlineLink}>college and school ERP</Link> page.</>
+                                body: <>Intake, appointments, fee and renewal cycles, reminders. The education version of this is covered on our <Link href="/college-erp" style={inlineLink}>college and school ERP</Link> page. Nursing bureaus and <Link href="/home-healthcare-software" style={inlineLink}>home care agencies</Link> start with the shift roster, and <Link href="/placement-agency-software-mumbai" style={inlineLink}>placement agencies</Link> with the register.</>
                             },
                             {
                                 where: 'Kalwa, Mumbra, Dombivli, Kalyan',

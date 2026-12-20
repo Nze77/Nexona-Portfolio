@@ -315,7 +315,10 @@ export default function AiVoiceAgentDevelopmentPage() {
                     <p style={{ ...NOTE, maxWidth: '800px' }}>
                         Running a BPO floor and just need human agents dialing faster? That&rsquo;s our{' '}
                         <Link href="/cloud-contact-center-predictive-dialer" style={INLINE_LINK}>cloud contact center predictive dialer</Link>
-                        , priced flat with no per-agent fee.
+                        , priced flat with no per-agent fee. Calling candidates or workers instead of customers? It plugs
+                        into our{' '}
+                        <Link href="/recruitment-agency-software" style={INLINE_LINK}>recruitment agency software</Link>
+                        {' '}and <Link href="/home-healthcare-software" style={INLINE_LINK}>home healthcare software</Link>.
                     </p>
                 </div>
             </section>

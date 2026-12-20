@@ -16,6 +16,20 @@ const KEY = 'e69bf3f700ee41ba93a51bb5a4e92228'
 
 // Pages changed with the cost guides and the DMS merge (2026-11-01).
 const DEFAULT_PATHS = [
+    // 2026-12-20: people-supply agency cluster, 6 landing pages + 7 blogs.
+    '/recruitment-agency-software',
+    '/overseas-recruitment-agency-software',
+    '/home-healthcare-software',
+    '/maid-agency-software',
+    '/staffing-agency-software',
+    '/placement-agency-software-mumbai',
+    '/blogs/recruitment-tracker-excel',
+    '/blogs/manpower-supply-quotation-format',
+    '/blogs/how-to-start-a-placement-agency-in-india',
+    '/blogs/maharashtra-private-placement-agencies-act',
+    '/blogs/ready-made-vs-custom-recruitment-software',
+    '/blogs/how-to-track-overseas-candidates-without-excel',
+    '/blogs/maid-and-nurse-agency-replacements',
     // 2026-12-09: gaming cafe landing page + Checkpoint Cafe project page.
     '/gaming-cafe-management-software',
     '/projects/checkpoint-cafe',

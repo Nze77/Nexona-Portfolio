@@ -276,6 +276,10 @@ export default function MobileAppDevelopmentCompanyInMumbaiPage() {
                                 body: <>One type of user, one core flow, one way to pay. Enough to test the idea with real people — the rest waits. Founders without a technical lead often start with a <Link href="/fractional-cto-as-a-service" style={inlineLink}>fractional CTO</Link> first, and then build.</>
                             },
                             {
+                                title: 'Home service and care agencies',
+                                body: <>A customer app to book, a worker app to accept, a dispatch screen in the middle. That&rsquo;s <Link href="/maid-agency-software" style={inlineLink}>home service app development</Link> for maids, cooks, drivers and cleaners. Nurses get shift offers and visit check-ins in our <Link href="/home-healthcare-software" style={inlineLink}>home healthcare software</Link>.</>
+                            },
+                            {
                                 title: 'Businesses already running a system',
                                 body: <>An ERP, a CRM, an <Link href="/event-management-software" style={inlineLink}>event management system</Link>, a custom dashboard. The app becomes the front end for the people who never sit at a desk. Well, most of them. The desk side of this is on our <Link href="/business-management-software-development" style={inlineLink}>business management software</Link> page.</>
                             }

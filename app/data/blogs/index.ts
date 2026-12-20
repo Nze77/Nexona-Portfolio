@@ -13,13 +13,29 @@ import { BUSINESS_EMAIL, BUSINESS_PHONE_DISPLAY } from '../../lib/constants'
 import { POST as MANAGE_AND_SCALE_EVENT_BUSINESS } from './how-to-manage-and-scale-an-event-management-business'
 import { POST as READY_MADE_VS_CUSTOM_DMS } from './ready-made-vs-custom-distributor-management-system'
 import { POST as BUSINESS_APP_COST_INDIA } from './business-app-development-cost-in-india'
+import { POST as RECRUITMENT_TRACKER } from './recruitment-tracker-excel'
+import { POST as MANPOWER_QUOTATION_FORMAT } from './manpower-supply-quotation-format'
+import { POST as START_PLACEMENT_AGENCY } from './how-to-start-a-placement-agency-in-india'
+import { POST as MAHARASHTRA_PLACEMENT_ACT } from './maharashtra-private-placement-agencies-act'
+import { POST as READY_MADE_VS_CUSTOM_RECRUITMENT } from './ready-made-vs-custom-recruitment-software'
+import { POST as TRACK_OVERSEAS_CANDIDATES } from './how-to-track-overseas-candidates-without-excel'
+import { POST as AGENCY_REPLACEMENTS } from './maid-and-nurse-agency-replacements'
 
 export type { BlogBlock, BlogPost, BlogFaqItem } from './types'
 
 /** Newest first. */
-export const BLOG_POSTS: BlogPost[] = [MANAGE_AND_SCALE_EVENT_BUSINESS, READY_MADE_VS_CUSTOM_DMS, BUSINESS_APP_COST_INDIA].sort((a, b) =>
-    b.published.localeCompare(a.published),
-)
+export const BLOG_POSTS: BlogPost[] = [
+    RECRUITMENT_TRACKER,
+    MANPOWER_QUOTATION_FORMAT,
+    START_PLACEMENT_AGENCY,
+    MAHARASHTRA_PLACEMENT_ACT,
+    READY_MADE_VS_CUSTOM_RECRUITMENT,
+    TRACK_OVERSEAS_CANDIDATES,
+    AGENCY_REPLACEMENTS,
+    MANAGE_AND_SCALE_EVENT_BUSINESS,
+    READY_MADE_VS_CUSTOM_DMS,
+    BUSINESS_APP_COST_INDIA,
+].sort((a, b) => b.published.localeCompare(a.published))
 
 /** Site-relative URL of a post. Every post lives at /blogs/<slug> (user rule,
  *  2026-11-01). Every link, canonical, sitemap and llms.txt entry goes

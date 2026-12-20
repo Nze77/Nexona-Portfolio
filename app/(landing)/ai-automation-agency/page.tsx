@@ -608,6 +608,10 @@ export default function AiProcessAutomationAgencyPage() {
                                 body: <>Admissions chasing, fee reminders, attendance rollups, the accreditation report six people assemble by hand. The <Link href="/college-erp" style={inlineLink}>college ERP</Link> side of our work, mostly.</>
                             },
                             {
+                                title: 'Recruitment & staffing agencies',
+                                body: <>CV parsing, interview reminders, document chasing, replacement dates. <Link href="/recruitment-agency-software" style={inlineLink}>Recruitment agency software</Link> if you place people once, <Link href="/overseas-recruitment-agency-software" style={inlineLink}>overseas recruitment software</Link> if they need a visa first.</>
+                            },
+                            {
                                 title: 'Startups scaling past ~12 people',
                                 body: <>The size where spreadsheets quietly stop working. Automate before you hire for operations — the <Link href="/software-development-company-in-navi-mumbai" style={inlineLink}>startups we work with</Link> usually find four to six hours a week per person hiding there. If nobody senior is deciding what gets built in the first place, a <Link href="/fractional-cto-as-a-service" style={inlineLink}>fractional CTO</Link> comes before any of this.</>
                             }

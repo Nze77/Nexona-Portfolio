@@ -1209,4 +1209,257 @@ export const LANDING_PAGES: LandingPage[] = [
             ],
         },
     },
+    {
+        // Owns the recruitment agency cluster (Ubersuggest, India, Dec 2026):
+        // "recruitment agency software" 170/mo, "recruitment management system" 390,
+        // "placement agency software" 170, "resume parsing software" 170. One fee per
+        // hire. Price: none (user rule 2026-12-20).
+        slug: 'recruitment-agency-software',
+        footerGroup: 'solutions',
+        title: 'Recruitment Agency Software & Management System | Nexona',
+        description:
+            'Custom recruitment agency software for India: CV search, resume parsing, job orders, WhatsApp, replacement tracking and GST invoices. No per-seat fees.',
+        priority: 0.9,
+        navLabel: 'Recruitment Agency Software',
+        updated: '2026-12-20',
+        keywords: [
+            'recruitment agency software',
+            'recruitment management system',
+            'recruitment management software',
+            'placement agency software',
+            'recruitment software for agencies',
+            'recruitment software India',
+            'best recruitment software in India',
+            'resume parsing software',
+            'recruitment automation',
+            'AI recruitment software',
+            'recruitment CRM software',
+            'manpower consultancy software',
+            'custom recruitment software development',
+        ],
+        og: {
+            title: 'Recruitment Agency Software & Management System | Nexona',
+            description:
+                'CV search, resume parsing, job orders, WhatsApp, replacement tracking and GST invoices, built around your desk. You own it.',
+        },
+        business: {
+            areaServedCity: 'Mumbai',
+            alsoServed: ['India', 'Navi Mumbai', 'Thane', 'Pune'],
+            serviceType: [
+                'Recruitment Agency Software Development',
+                'Recruitment Management System',
+                'Placement Agency Software',
+                'Resume Parsing Software',
+                'Recruitment Automation',
+            ],
+        },
+    },
+    {
+        // Owns overseas / Gulf recruitment software and "manpower recruitment
+        // software". Near-zero search volume: built for AI answers and outreach.
+        // Price: none (user rule 2026-12-20).
+        slug: 'overseas-recruitment-agency-software',
+        footerGroup: 'solutions',
+        title: 'Overseas Recruitment Agency Software for India | Nexona',
+        description:
+            'Custom overseas recruitment agency software: passports, trade tests, medicals, visas, demand letters and sub-agents, from registration to deployment.',
+        priority: 0.9,
+        navLabel: 'Overseas Recruitment Software',
+        updated: '2026-12-20',
+        keywords: [
+            'overseas recruitment agency software',
+            'overseas recruitment software',
+            'manpower recruitment software',
+            'foreign recruitment agency software',
+            'Gulf recruitment software',
+            'manpower export software',
+            'visa and passport tracking software',
+            'demand letter management software',
+            'recruitment software for Gulf jobs consultancy',
+        ],
+        og: {
+            title: 'Overseas Recruitment Agency Software for India | Nexona',
+            description:
+                'One file per worker from passport to boarding pass, a live count per demand letter, and a warning before anything expires.',
+        },
+        business: {
+            areaServedCity: 'Mumbai',
+            alsoServed: ['India', 'Navi Mumbai', 'Thane', 'Delhi', 'Kochi'],
+            serviceType: [
+                'Overseas Recruitment Agency Software Development',
+                'Manpower Recruitment Software',
+                'Passport & Visa Tracking Software',
+                'Demand Letter Management Software',
+            ],
+        },
+    },
+    {
+        // Owns "home healthcare software" 90/mo, "home care software" 90/mo and the
+        // home care agency / nurse staffing variants (Ubersuggest, India, Dec 2026).
+        // Maids, nannies and drivers stay on maid-agency-software. Price: none.
+        slug: 'home-healthcare-software',
+        footerGroup: 'solutions',
+        title: 'Home Healthcare Software for Care & Nursing Agencies | Nexona',
+        description:
+            'Custom home healthcare software for Indian agencies and nursing bureaus: rosters, replacements, GPS visit check-in, care notes, payroll and invoices.',
+        priority: 0.9,
+        navLabel: 'Home Healthcare Software',
+        updated: '2026-12-20',
+        keywords: [
+            'home healthcare software',
+            'home care software',
+            'home care agency software',
+            'home care management software',
+            'nurse staffing software',
+            'nursing bureau software',
+            'home healthcare software solutions',
+            'home care software India',
+            'home care software development',
+            'caregiver scheduling software',
+            'patient care attendant management software',
+        ],
+        og: {
+            title: 'Home Healthcare Software for Care & Nursing Agencies | Nexona',
+            description:
+                'Rosters, replacements, visit check-ins, care notes, payroll and family billing for home care agencies and nursing bureaus.',
+        },
+        business: {
+            areaServedCity: 'Mumbai',
+            alsoServed: ['India', 'Navi Mumbai', 'Thane', 'Pune'],
+            serviceType: [
+                'Home Healthcare Software Development',
+                'Home Care Agency Software',
+                'Nurse Staffing Software',
+                'Nursing Bureau Software',
+                'Caregiver Scheduling Software',
+            ],
+        },
+    },
+    {
+        // Owns maid / nanny / driver agency software plus the app cluster: "home
+        // service app development" 90/mo, "home service app development company" 110,
+        // "driver management software" 50 (Ubersuggest, India, Dec 2026). Price: none.
+        slug: 'maid-agency-software',
+        footerGroup: 'solutions',
+        title: 'Maid Agency Software for Nanny, Maid & Driver Agencies | Nexona',
+        description:
+            'Custom maid agency software for India: worker profiles, matching, trials, replacements, fees, WhatsApp cards and home service app development.',
+        priority: 0.9,
+        navLabel: 'Maid & Nanny Agency Software',
+        updated: '2026-12-20',
+        keywords: [
+            'maid agency software',
+            'nanny agency software',
+            'maid service software',
+            'driver management software',
+            'home service app development',
+            'home service app development company',
+            'on demand home services app development',
+            'Urban Company clone',
+            'cleaning business software',
+            'domestic help agency software',
+            'cook agency software',
+            'driver agency software',
+        ],
+        og: {
+            title: 'Maid Agency Software for Nanny, Maid & Driver Agencies | Nexona',
+            description:
+                'Profiles, matching, trials, replacements and fees for maid, nanny, cook and driver agencies. Plus customer booking apps.',
+        },
+        business: {
+            areaServedCity: 'Mumbai',
+            alsoServed: ['India', 'Navi Mumbai', 'Thane', 'Pune'],
+            serviceType: [
+                'Maid Agency Software Development',
+                'Nanny Agency Software',
+                'Driver Management Software',
+                'Home Service App Development',
+                'Cleaning Business Software',
+            ],
+        },
+    },
+    {
+        // Owns "staffing agency software" 210/mo, "contract labour management
+        // system" 260, "staffing software" 90, "labour attendance app" 320 and the
+        // housekeeping / manpower variants (Ubersuggest, India, Dec 2026). Workers on
+        // the agency's own payroll. Price: none (user rule 2026-12-20).
+        slug: 'staffing-agency-software',
+        footerGroup: 'solutions',
+        title: 'Staffing Agency Software & Contract Labour Management | Nexona',
+        description:
+            'Custom staffing agency software for manpower, housekeeping and labour contractors: site attendance, wages, PF, ESI and GST billing from one entry.',
+        priority: 0.9,
+        navLabel: 'Staffing Agency Software',
+        updated: '2026-12-20',
+        keywords: [
+            'staffing agency software',
+            'staffing software',
+            'contract labour management system',
+            'contract labour management system software',
+            'CLMS software',
+            'labour management software',
+            'manpower management system',
+            'manpower management software',
+            'labour attendance app',
+            'housekeeping management software',
+            'event staffing software',
+            'manpower supply software',
+        ],
+        og: {
+            title: 'Staffing Agency Software & Contract Labour Management | Nexona',
+            description:
+                'Site attendance, wages, PF, ESI and GST invoices from one entry, for manpower suppliers, housekeeping companies and contractors.',
+        },
+        business: {
+            areaServedCity: 'Mumbai',
+            alsoServed: ['India', 'Navi Mumbai', 'Thane', 'Bhiwandi', 'Pune'],
+            serviceType: [
+                'Staffing Agency Software Development',
+                'Contract Labour Management System',
+                'Manpower Management System',
+                'Housekeeping Management Software',
+                'Labour Attendance App',
+            ],
+        },
+    },
+    {
+        // Mumbai page for the whole people-supply cluster. Owns the "… in Mumbai"
+        // variants only and links down to the five national pages. Hook: Maharashtra
+        // Private Placement Agencies (Regulation) Act, 2025. Price: none.
+        slug: 'placement-agency-software-mumbai',
+        footerGroup: 'local',
+        title: 'Placement Agency Software in Mumbai, Custom Built | Nexona',
+        description:
+            'Placement agency software in Mumbai for recruitment, maid, nursing, driver and housekeeping agencies. Ready for Maharashtra’s 2025 placement agency Act.',
+        priority: 0.9,
+        navLabel: 'Placement Agency Software, Mumbai',
+        updated: '2026-12-20',
+        keywords: [
+            'placement agency software in Mumbai',
+            'placement agency software Mumbai',
+            'recruitment agency software Mumbai',
+            'recruitment software company in Mumbai',
+            'maid agency software Mumbai',
+            'nursing bureau software Mumbai',
+            'housekeeping agency software Mumbai',
+            'overseas recruitment software Mumbai',
+            'staffing software Mumbai',
+            'placement register software Maharashtra',
+        ],
+        og: {
+            title: 'Placement Agency Software in Mumbai, Custom Built | Nexona',
+            description:
+                'Custom software for Mumbai’s recruitment, maid, nursing, driver and housekeeping agencies. Scoped at your office if you like.',
+        },
+        business: {
+            areaServedCity: 'Mumbai',
+            alsoServed: ['Thane', 'Navi Mumbai', 'Andheri', 'Dadar'],
+            serviceType: [
+                'Placement Agency Software Development',
+                'Recruitment Agency Software',
+                'Maid & Nursing Bureau Software',
+                'Housekeeping & Manpower Software',
+            ],
+        },
+    },
 ]
