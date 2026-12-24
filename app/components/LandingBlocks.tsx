@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { DARK, SAND, INTER } from '../lib/constants'
 import { getVisitorContext } from '../lib/visitorContext'
+import { isValidPhone } from '../lib/phone'
 
 // Shared by the product-engineering landing pages (AI voice, email). Inline
 // styles throughout, matching the other landing pages.
@@ -216,10 +217,13 @@ export function EstimateForm({
     formLocation,
     fields,
     isMobile,
+    phoneOptional = false,
 }: {
     formLocation: string
     fields: EstimateField[]
     isMobile: boolean
+    /** Lets the visitor leave the phone blank. Used on the US pages. */
+    phoneOptional?: boolean
 }) {
     const [contact, setContact] = useState({ name: '', email: '', phone: '' })
     const [answers, setAnswers] = useState<Record<string, string>>({})
@@ -228,7 +232,7 @@ export function EstimateForm({
 
     const onSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
-        if (!/^\+?[0-9\s\-()]{7,15}$/.test(contact.phone)) {
+        if (!(phoneOptional && !contact.phone.trim()) && !isValidPhone(contact.phone)) {
             setStatus('error')
             setError('Please enter a valid phone number.')
             return
@@ -298,9 +302,9 @@ export function EstimateForm({
             ))}
             {(['name', 'email', 'phone'] as const).map((key) => (
                 <label key={key} style={{ fontSize: '0.85rem', fontWeight: 600, textTransform: 'capitalize' }}>
-                    {key}
+                    {key === 'phone' && phoneOptional ? 'phone (optional)' : key}
                     <input
-                        required
+                        required={!(key === 'phone' && phoneOptional)}
                         type={key === 'email' ? 'email' : key === 'phone' ? 'tel' : 'text'}
                         value={contact[key]}
                         onChange={(e) => setContact((c) => ({ ...c, [key]: e.target.value }))}

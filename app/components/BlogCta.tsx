@@ -11,10 +11,12 @@ export default function BlogCta({
     heading,
     text,
     buttonLabel = 'Get in touch',
+    region,
 }: {
     heading: string
     text: string
     buttonLabel?: string
+    region?: 'US'
 }) {
     const [open, setOpen] = useState(false)
     const [hovered, setHovered] = useState(false)
@@ -59,6 +61,7 @@ export default function BlogCta({
                         trigger="manual"
                         eyebrow="From the blog"
                         heading="Tell us what's breaking"
+                        phoneOptional={region === 'US'}
                         onClose={() => setOpen(false)}
                     />
                 )}

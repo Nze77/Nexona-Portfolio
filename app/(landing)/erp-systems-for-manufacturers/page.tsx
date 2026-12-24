@@ -11,6 +11,7 @@ import Footer from '../../components/Footer'
 import ParticleEffect from '../../components/ParticleEffect'
 import { useContactPopup } from '../../lib/useContactPopup'
 import { getVisitorContext } from '../../lib/visitorContext'
+import { isValidPhone } from '../../lib/phone'
 import { DARK, SAND, INTER } from '../../lib/constants'
 import {
     TOC,
@@ -117,8 +118,7 @@ export default function ERPPage() {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
 
-        const phoneRegex = /^\+?[0-9\s\-\(\)]{7,15}$/
-        if (!phoneRegex.test(formData.phone)) {
+        if (!isValidPhone(formData.phone)) {
             setStatus('error')
             setErrorMessage('Please enter a valid phone number.')
             return

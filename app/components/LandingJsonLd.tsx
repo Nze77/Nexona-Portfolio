@@ -58,6 +58,13 @@ export default function LandingJsonLd({
     if (!page) return null
 
     const url = `${SITE_URL}/${slug}`
+    // Country pages claim that country only; everything else keeps the full list.
+    const countries = page.region === 'US'
+        ? [{ '@type': 'Country', name: 'United States' }]
+        : BUSINESS_AREA_SERVED
+    const city = page.business?.areaServedCity
+        ? [{ '@type': 'City', name: page.business.areaServedCity }]
+        : []
     const graph: Record<string, unknown>[] = []
 
     // ── WebPage ───────────────────────────────────────────────────────────
@@ -72,7 +79,7 @@ export default function LandingJsonLd({
         url,
         name: page.title,
         description: page.description,
-        inLanguage: 'en-IN',
+        inLanguage: page.region === 'US' ? 'en-US' : 'en-IN',
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': `${SITE_URL}/#organization` },
         primaryImageOfPage: `${SITE_URL}${page.og?.image ?? '/logo.png'}`,
@@ -128,6 +135,8 @@ export default function LandingJsonLd({
             email: BUSINESS_EMAIL,
             priceRange: page.business.startingPrice?.currency === 'INR'
                 ? `From ₹${page.business.startingPrice.amount.toLocaleString('en-IN')}`
+                : page.business.startingPrice?.currency === 'USD'
+                ? `From $${page.business.startingPrice.amount}${page.business.startingPrice.perHour ? ' per hour' : ''}`
                 : '$$',
             // Proves this node is the same entity as the Google Business
             // Profile / social listings Google already has on file.
@@ -142,12 +151,12 @@ export default function LandingJsonLd({
             // the market and lose every national/international query. The
             // address node above still pins the entity to Mumbai.
             areaServed: [
-                { '@type': 'City', name: page.business.areaServedCity },
+                ...city,
                 ...(page.business.alsoServed ?? []).map((name) => ({
                     '@type': 'Place',
                     name,
                 })),
-                ...BUSINESS_AREA_SERVED,
+                ...countries,
             ],
             // The real office, identical on every page. Must match GBP exactly
             // — a page claiming to be located in the city it merely serves is a
@@ -190,7 +199,9 @@ export default function LandingJsonLd({
                     ...(page.business?.startingPrice
                         ? {
                               priceSpecification: {
-                                  '@type': 'PriceSpecification',
+                                  ...(page.business.startingPrice.perHour
+                                      ? { '@type': 'UnitPriceSpecification', unitCode: 'HUR' }
+                                      : { '@type': 'PriceSpecification' }),
                                   minPrice: page.business.startingPrice.amount,
                                   priceCurrency: page.business.startingPrice.currency,
                               },
@@ -213,8 +224,8 @@ export default function LandingJsonLd({
                 serviceType: name,
                 provider: { '@id': `${url}#business` },
                 areaServed: [
-                    { '@type': 'City', name: page.business.areaServedCity },
-                    ...BUSINESS_AREA_SERVED,
+                    ...city,
+                    ...countries,
                 ],
                 url,
             })

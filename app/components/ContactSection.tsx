@@ -4,6 +4,7 @@ import { useRef, useState, useEffect } from 'react'
 import { motion, useInView, Variants } from 'framer-motion'
 import { DARK, SAND, INTER } from '../lib/constants'
 import { getVisitorContext } from '../lib/visitorContext'
+import { isValidPhone } from '../lib/phone'
 
 export default function ContactSection() {
     const sectionRef = useRef<HTMLElement>(null)
@@ -36,8 +37,7 @@ export default function ContactSection() {
         e.preventDefault()
         
         // Custom simple validation
-        const phoneRegex = /^\+?[0-9\s\-\(\)]{7,15}$/
-        if (!phoneRegex.test(formData.phone)) {
+        if (!isValidPhone(formData.phone)) {
             setStatus('error')
             setErrorMessage('Please enter a valid phone number.')
             return

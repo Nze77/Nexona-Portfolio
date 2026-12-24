@@ -33,6 +33,9 @@ export interface BlogFaqItem {
 export interface BlogPost {
     /** URL slug — served at /blogs/<slug>. Never change it once published. */
     slug: string
+    /** Set on posts written for US readers: en-US schema and dates, no WhatsApp,
+     *  phone optional in the forms. The URL stays /blogs/<slug> like any post. */
+    region?: 'US'
     /** Visible H1. Can be longer than the meta title. */
     title: string
     /** <title> tag. Aim for under 60 characters. */

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { DARK, SAND, INTER } from '../lib/constants'
 import { getVisitorContext } from '../lib/visitorContext'
+import { isValidPhone } from '../lib/phone'
 
 /**
  * Contact overlay — name / email / phone / requirement, posted to /api/contact
@@ -28,6 +29,7 @@ export default function ContactOverlay({
     eyebrow = 'Get in touch',
     heading = "Let's talk business",
     submitLabel = 'Submit Inquiry',
+    phoneOptional = false,
 }: {
     onClose: () => void
     /** What opened the overlay: 'timer' | 'scroll' | 'manual' — reported in the email. */
@@ -35,6 +37,8 @@ export default function ContactOverlay({
     eyebrow?: string
     heading?: string
     submitLabel?: string
+    /** Lets the visitor leave the phone blank. Used on the US pages. */
+    phoneOptional?: boolean
 }) {
     const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' })
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
@@ -62,8 +66,7 @@ export default function ContactOverlay({
     const onSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
 
-        const phoneRegex = /^\+?[0-9\s\-()]{7,15}$/
-        if (!phoneRegex.test(form.phone)) {
+        if (!(phoneOptional && !form.phone.trim()) && !isValidPhone(form.phone)) {
             setStatus('error')
             setErrorMessage('Please enter a valid phone number.')
             return
@@ -238,7 +241,7 @@ export default function ContactOverlay({
                     <form onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                         <input type="text" name="name" value={form.name} onChange={onChange} placeholder="NAME" required style={overlayInputStyle} />
                         <input type="email" name="email" value={form.email} onChange={onChange} placeholder="EMAIL" required style={overlayInputStyle} />
-                        <input type="tel" name="phone" value={form.phone} onChange={onChange} placeholder="PHONE NUMBER" required style={overlayInputStyle} />
+                        <input type="tel" name="phone" value={form.phone} onChange={onChange} placeholder={phoneOptional ? 'PHONE (OPTIONAL)' : 'PHONE NUMBER'} required={!phoneOptional} style={overlayInputStyle} />
                         <textarea name="message" value={form.message} onChange={onChange} placeholder="YOUR REQUIREMENT" required style={{ ...overlayInputStyle, minHeight: 110, resize: 'none' }} />
 
                         {status === 'error' && (

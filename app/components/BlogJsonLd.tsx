@@ -28,7 +28,7 @@ export default function BlogJsonLd({ post }: { post: BlogPost }) {
             image: `${SITE_URL}/logo.png`,
             datePublished: post.published,
             dateModified: post.updated ?? post.published,
-            inLanguage: 'en-IN',
+            inLanguage: post.region === 'US' ? 'en-US' : 'en-IN',
             articleSection: post.category,
             keywords: post.keywords.join(', '),
             author: org,

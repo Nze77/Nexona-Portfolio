@@ -19,12 +19,14 @@ import { POST as START_PLACEMENT_AGENCY } from './how-to-start-a-placement-agenc
 import { POST as MAHARASHTRA_PLACEMENT_ACT } from './maharashtra-private-placement-agencies-act'
 import { POST as READY_MADE_VS_CUSTOM_RECRUITMENT } from './ready-made-vs-custom-recruitment-software'
 import { POST as TRACK_OVERSEAS_CANDIDATES } from './how-to-track-overseas-candidates-without-excel'
+import { POST as HIRE_FRACTIONAL_CTO } from './how-to-hire-a-fractional-cto'
 import { POST as AGENCY_REPLACEMENTS } from './maid-and-nurse-agency-replacements'
 
 export type { BlogBlock, BlogPost, BlogFaqItem } from './types'
 
 /** Newest first. */
 export const BLOG_POSTS: BlogPost[] = [
+    HIRE_FRACTIONAL_CTO,
     RECRUITMENT_TRACKER,
     MANPOWER_QUOTATION_FORMAT,
     START_PLACEMENT_AGENCY,
@@ -74,6 +76,7 @@ export function postToMarkdown(post: BlogPost): string {
             case 'callout':
                 return `> **${b.label ?? 'Note'}:** ${b.text}`
             case 'cta':
+                if (post.region === 'US') return `**${b.heading}** ${b.text} Contact Nexona: email ${BUSINESS_EMAIL}.`
                 return `**${b.heading}** ${b.text} Contact Nexona: WhatsApp or call ${BUSINESS_PHONE_DISPLAY}, email ${BUSINESS_EMAIL}.`
             case 'table': {
                 const row = (cells: string[]) => `| ${cells.join(' | ')} |`

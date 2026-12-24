@@ -40,7 +40,7 @@ const cell: React.CSSProperties = {
     lineHeight: 1.55,
 }
 
-function Block({ block }: { block: BlogBlock }) {
+function Block({ block, region }: { block: BlogBlock; region?: 'US' }) {
     switch (block.type) {
         case 'p':
             return <p style={p}><Inline text={block.text} /></p>
@@ -80,7 +80,7 @@ function Block({ block }: { block: BlogBlock }) {
                 </aside>
             )
         case 'cta':
-            return <InlineCta heading={block.heading} text={block.text} buttonLabel={block.buttonLabel ?? 'Get my estimate'} />
+            return <InlineCta heading={block.heading} text={block.text} buttonLabel={block.buttonLabel ?? 'Get my estimate'} region={region} />
         case 'table':
             return (
                 <div style={{ overflowX: 'auto', margin: '0.5rem 0 2rem', WebkitOverflowScrolling: 'touch' }}>
@@ -116,6 +116,6 @@ function Block({ block }: { block: BlogBlock }) {
     }
 }
 
-export default function BlogBody({ blocks }: { blocks: BlogBlock[] }) {
-    return <>{blocks.map((b, i) => <Block key={i} block={b} />)}</>
+export default function BlogBody({ blocks, region }: { blocks: BlogBlock[]; region?: 'US' }) {
+    return <>{blocks.map((b, i) => <Block key={i} block={b} region={region} />)}</>
 }

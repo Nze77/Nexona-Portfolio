@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
 import { aiSourceOf } from '../../lib/aiSource'
+import { isValidPhone } from '../../lib/phone'
 
 // nodemailer requires the Node.js runtime (not edge)
 export const runtime = 'nodejs'
@@ -144,15 +145,16 @@ export async function POST(request: Request) {
 
     // Server-side validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    const phoneRegex = /^\+?[0-9\s\-()]{7,15}$/
 
-    if (!name || !email || !phone || !message) {
+    // Phone may be blank: the US pages make it optional. Every other form still
+    // requires it in the browser.
+    if (!name || !email || !message) {
         return NextResponse.json({ error: 'All fields are required.' }, { status: 422 })
     }
     if (!emailRegex.test(email)) {
         return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 422 })
     }
-    if (!phoneRegex.test(phone)) {
+    if (phone && !isValidPhone(phone)) {
         return NextResponse.json({ error: 'Please enter a valid phone number.' }, { status: 422 })
     }
 
@@ -209,13 +211,13 @@ export async function POST(request: Request) {
             replyTo: email,
             subject: `${ai ? `[${ai} lead] ` : ''}New inquiry from ${name}${source ? ` — ${source}` : ''}`,
             text:
-                `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nMessage:\n${message}\n\n` +
+                `Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not given'}\n\nMessage:\n${message}\n\n` +
                 `----- Visitor context -----\n${journeyText}`,
             html: `
                 <h2>New Contact Form Submission</h2>
                 <p><strong>Name:</strong> ${escapeHtml(name)}</p>
                 <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-                <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
+                <p><strong>Phone:</strong> ${escapeHtml(phone || 'Not given')}</p>
                 <p><strong>Message:</strong></p>
                 <p>${escapeHtml(message).replace(/\n/g, '<br />')}</p>
                 <hr />

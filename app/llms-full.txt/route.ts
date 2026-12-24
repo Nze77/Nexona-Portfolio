@@ -17,6 +17,7 @@ import { FAQ_ITEMS as SAAS_FAQ } from '../(landing)/saas-development-services/co
 import { FAQ_ITEMS as VOICE_FAQ } from '../(landing)/ai-voice-agent-development/content'
 import { FAQ_ITEMS as DIALER_FAQ } from '../(landing)/cloud-contact-center-predictive-dialer/content'
 import { FAQ_ITEMS as EMAIL_FAQ } from '../(landing)/email-infrastructure-development/content'
+import { FAQ_ITEMS as US_FRACTIONAL_CTO_FAQ } from '../(landing)/us/fractional-cto-services/content'
 import { FAQ_ITEMS as FRACTIONAL_CTO_FAQ } from '../(landing)/fractional-cto-as-a-service/content'
 import { FAQ_ITEMS as MFG_ERP_MUMBAI_FAQ } from '../(landing)/erp-systems-for-manufacturers/content'
 import { FAQ_ITEMS as MFG_ERP_FAQ } from '../(landing)/manufacturing-erp/content'
@@ -58,6 +59,7 @@ const FAQ_BY_SLUG: Record<string, FaqItem[]> = {
     'ai-voice-agent-development': VOICE_FAQ,
     'cloud-contact-center-predictive-dialer': DIALER_FAQ,
     'email-infrastructure-development': EMAIL_FAQ,
+    'us/fractional-cto-services': US_FRACTIONAL_CTO_FAQ,
     'fractional-cto-as-a-service': FRACTIONAL_CTO_FAQ,
     'erp-systems-for-manufacturers': MFG_ERP_MUMBAI_FAQ,
     'manufacturing-erp': MFG_ERP_FAQ,
@@ -80,7 +82,7 @@ export function GET() {
                   .join('\n\n')}\n`
             : ''
         const served = page.business
-            ? `\nServices: ${page.business.serviceType.join(', ')}\nArea served: ${page.business.areaServedCity}, ${BUSINESS_ADDRESS.addressRegion}, ${BUSINESS_ADDRESS.addressCountry}\n`
+            ? `\nServices: ${page.business.serviceType.join(', ')}\nArea served: ${page.region === 'US' ? 'United States (remote, from Mumbai, India)' : `${page.business.areaServedCity}, ${BUSINESS_ADDRESS.addressRegion}, ${BUSINESS_ADDRESS.addressCountry}`}\n`
             : ''
 
         return `### ${page.title}

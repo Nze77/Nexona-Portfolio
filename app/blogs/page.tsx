@@ -65,7 +65,7 @@ export default function BlogIndexPage() {
                                     }}
                                 >
                                     <span>{post.category}</span>
-                                    <time dateTime={post.published}>{formatPostDate(post.published)}</time>
+                                    <time dateTime={post.published}>{formatPostDate(post.published, post.region)}</time>
                                     <span>{post.readingMinutes} min read</span>
                                 </span>
                                 <h2

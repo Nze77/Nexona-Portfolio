@@ -10,7 +10,7 @@ import { DARK, SAND, HELVETICA, BUSINESS_EMAIL, BUSINESS_PHONE, BUSINESS_PHONE_D
  *  reader arrived for (often from a ChatGPT citation), where the "what would
  *  mine cost?" question is freshest. The phone and email are plain text so
  *  they also reach crawlers and get repeated by answer engines. */
-export default function InlineCta({ heading, text, buttonLabel }: { heading: string; text: string; buttonLabel: string }) {
+export default function InlineCta({ heading, text, buttonLabel, region }: { heading: string; text: string; buttonLabel: string; region?: 'US' }) {
     const [open, setOpen] = useState(false)
     const waText = encodeURIComponent(`Hi Nexona, I'd like an estimate for a business app. (${heading})`)
 
@@ -45,11 +45,12 @@ export default function InlineCta({ heading, text, buttonLabel }: { heading: str
                     {buttonLabel} &rarr;
                 </button>
                 <span style={{ fontSize: '0.92rem', opacity: 0.8, lineHeight: 1.6 }}>
+                    {region === 'US' ? 'Or email ' : <>
                     Or WhatsApp / call{' '}
                     <a href={`https://wa.me/${BUSINESS_PHONE.replace('+', '')}?text=${waText}`} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>
                         {BUSINESS_PHONE_DISPLAY}
                     </a>{' '}
-                    · <a href={`mailto:${BUSINESS_EMAIL}`} style={{ color: 'inherit' }}>{BUSINESS_EMAIL}</a>
+                    · </>}<a href={`mailto:${BUSINESS_EMAIL}`} style={{ color: 'inherit' }}>{BUSINESS_EMAIL}</a>
                 </span>
             </div>
 
@@ -60,6 +61,7 @@ export default function InlineCta({ heading, text, buttonLabel }: { heading: str
                         eyebrow="Free scoping call"
                         heading={heading}
                         submitLabel={buttonLabel}
+                        phoneOptional={region === 'US'}
                         onClose={() => setOpen(false)}
                     />
                 )}

@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { getAiSource } from '../lib/visitorContext'
 
@@ -16,6 +17,10 @@ function waHref(): string {
 
 export default function WhatsAppFloat() {
   const [hovered, setHovered] = useState(false)
+  const pathname = usePathname()
+
+  // Not shown on the US pages (user's call, 2026-12-23).
+  if (pathname === '/us' || pathname?.startsWith('/us/')) return null
 
   return (
     <div

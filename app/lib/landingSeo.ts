@@ -38,6 +38,8 @@ export function buildLandingMetadata(slug: string): Metadata {
         keywords: page.keywords,
         alternates: {
             canonical: `/${slug}`,
+            // Only on pages that have a version for another country.
+            ...(page.hreflang ? { languages: page.hreflang } : {}),
         },
         openGraph: {
             title: ogTitle,

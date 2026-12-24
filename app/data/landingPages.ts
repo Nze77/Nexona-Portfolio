@@ -23,8 +23,8 @@
 //   • a sitemap.xml entry
 
 export interface LandingPageBusiness {
-    /** City the service targets, e.g. "Mumbai". */
-    areaServedCity: string
+    /** City the service targets, e.g. "Mumbai". Omit only on country pages (`region`). */
+    areaServedCity?: string
     /** Extra localities surfaced alongside the city in `areaServed`. Use this
      *  for neighbourhood/node-level local SEO on city-specific landing pages. */
     alsoServed?: string[]
@@ -32,7 +32,7 @@ export interface LandingPageBusiness {
     serviceType: string[]
     /** Public "from" price, emitted as a minPrice on every Offer. Only set it
      *  where the user has approved publishing a price — most pages must not. */
-    startingPrice?: { amount: number; currency: string }
+    startingPrice?: { amount: number; currency: string; perHour?: boolean }
 }
 
 /** Emits a SoftwareApplication node for pages that show a product screen.
@@ -56,6 +56,13 @@ export interface LandingPage {
     priority?: number
     /** Target keywords for the <meta keywords> tag. */
     keywords?: string[]
+    /** Set on pages written for one country (URL under /us/). Switches the
+     *  structured data to en-US and narrows `areaServed` to that country. The
+     *  business address stays Mumbai: this is who we serve, not where we are. */
+    region?: 'US'
+    /** hreflang map (language-region → path) for pages with a country version.
+     *  Must be IDENTICAL on every page in the set, or Google ignores it. */
+    hreflang?: Record<string, string>
     /** Which Footer column the link sits in. Required so a new page can never
      *  silently land in the wrong place — pick the one a visitor would look in. */
     footerGroup: 'services' | 'solutions' | 'local'
@@ -86,6 +93,13 @@ export interface LandingPage {
     /** Also emit an Article node, for pages written to be read and cited as a
      *  technical reference as well as a service page. Needs `updated`. */
     article?: boolean
+}
+
+/** Shared by both fractional CTO pages so the hreflang tags always match. */
+const FRACTIONAL_CTO_HREFLANG = {
+    'en-IN': '/fractional-cto-as-a-service',
+    'en-US': '/us/fractional-cto-services',
+    'x-default': '/fractional-cto-as-a-service',
 }
 
 export const LANDING_PAGES: LandingPage[] = [
@@ -1160,12 +1174,55 @@ export const LANDING_PAGES: LandingPage[] = [
         },
     },
     {
+        // US version of the fractional CTO page. Owns "fractional CTO services"
+        // in the United States (320/mo US, difficulty 13, Ubersuggest Dec 2026).
+        // fractional-cto-as-a-service keeps India and everywhere else, and
+        // /blogs/how-to-hire-a-fractional-cto owns "hire" and "hourly rate".
+        // Price: "starts from $60 an hour", user-approved 2026-12-23, this page only. Proof: build
+        // reviews, labelled as builds. Never imply a US office or US clients.
+        slug: 'us/fractional-cto-services',
+        region: 'US',
+        hreflang: FRACTIONAL_CTO_HREFLANG,
+        footerGroup: 'services',
+        title: 'Fractional CTO Services for US Founders | Nexona Labs',
+        updated: '2026-12-23',
+        description:
+            'Fractional CTO services for US startups, from $60 an hour. One named tech leader, a 90-day roadmap, one month’s notice. Book a free 30-minute call.',
+        priority: 0.9,
+        navLabel: 'Fractional CTO (US)',
+        keywords: [
+            'fractional CTO services',
+            'fractional CTO services for startups',
+            'fractional CTO cost',
+            'fractional CTO vs full-time CTO',
+            'fractional CTO vs interim CTO',
+            'remote fractional CTO',
+            'outsourced CTO services',
+        ],
+        og: {
+            title: 'Fractional CTO Services for US Founders',
+            description:
+                'A senior tech leader for part of the week, from $60 an hour. What you get, and six questions to ask before you sign with anyone.',
+        },
+        business: {
+            serviceType: [
+                'Fractional CTO Services',
+                'Technology Roadmap',
+                'Engineering Leadership',
+                'Technical Due Diligence',
+                'AI Strategy',
+            ],
+            startingPrice: { amount: 60, currency: 'USD', perHour: true },
+        },
+    },
+    {
         // Owns the "fractional CTO" head term plus the leadership-intent queries
         // around it (vs full-time CTO, what does a fractional CTO do, cost).
         // Deliberately disjoint from ai-automation-agency: that page sells the
         // BUILD, this one sells the DECISION-MAKING that happens before a build.
         // No pricing figures anywhere — engagements are scoped per client.
         slug: 'fractional-cto-as-a-service',
+        hreflang: FRACTIONAL_CTO_HREFLANG,
         footerGroup: 'services',
         title: 'Fractional CTO as a Service | Nexona Labs',
         updated: '2026-09-19',

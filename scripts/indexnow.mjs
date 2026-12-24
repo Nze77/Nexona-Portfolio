@@ -16,6 +16,11 @@ const KEY = 'e69bf3f700ee41ba93a51bb5a4e92228'
 
 // Pages changed with the cost guides and the DMS merge (2026-11-01).
 const DEFAULT_PATHS = [
+    // 2026-12-23: first US page, plus its India counterpart (hreflang added).
+    '/us/fractional-cto-services',
+    '/fractional-cto-as-a-service',
+    // 2026-12-24: US hiring guide that feeds it.
+    '/blogs/how-to-hire-a-fractional-cto',
     // 2026-12-20: people-supply agency cluster, 6 landing pages + 7 blogs.
     '/recruitment-agency-software',
     '/overseas-recruitment-agency-software',

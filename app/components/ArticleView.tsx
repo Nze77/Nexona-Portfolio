@@ -37,6 +37,9 @@ export default function ArticleView({ post }: { post: BlogPost }) {
     return (
         <main style={{ backgroundColor: SAND, color: DARK, minHeight: '100vh' }}>
             <BlogJsonLd post={post} />
+            {/* US content carries no WhatsApp button (user's call, 2026-12-23). The
+                float lives in the root layout, so a US post hides it from here. */}
+            {post.region === 'US' && <style>{'.whatsapp-float-wrap{display:none}'}</style>}
             <StickyHeader theme="light" />
 
             <article data-theme="light" style={{ padding: '1.75rem 5% 5rem' }}>
@@ -77,11 +80,11 @@ export default function ArticleView({ post }: { post: BlogPost }) {
                     >
                         <span>By Nexona</span>
                         <span>
-                            <time dateTime={post.published}>{formatPostDate(post.published)}</time>
+                            <time dateTime={post.published}>{formatPostDate(post.published, post.region)}</time>
                         </span>
                         {post.updated && post.updated !== post.published && (
                             <span>
-                                Updated <time dateTime={post.updated}>{formatPostDate(post.updated)}</time>
+                                Updated <time dateTime={post.updated}>{formatPostDate(post.updated, post.region)}</time>
                             </span>
                         )}
                         <span>{post.readingMinutes} min read</span>
@@ -107,7 +110,7 @@ export default function ArticleView({ post }: { post: BlogPost }) {
                         ) : <div />}
 
                         <div style={{ minWidth: 0, maxWidth: 780 }}>
-                            <BlogBody blocks={post.body} />
+                            <BlogBody blocks={post.body} region={post.region} />
 
                             {post.faq && post.faq.length > 0 && (
                                 <section aria-labelledby="faq" style={{ marginTop: '4rem' }}>
@@ -144,12 +147,14 @@ export default function ArticleView({ post }: { post: BlogPost }) {
                                 }}
                             >
                                 <span style={{ ...eyebrow, display: 'block', opacity: 0.55, marginBottom: '0.6rem' }}>
-                                    Last updated <time dateTime={lastUpdated}>{formatPostDate(lastUpdated)}</time>
+                                    Last updated <time dateTime={lastUpdated}>{formatPostDate(lastUpdated, post.region)}</time>
                                 </span>
                                 <p style={{ fontFamily: HELVETICA, fontWeight: 700, fontSize: '1.05rem', margin: '0 0 0.4rem' }}>Written by the Nexona team</p>
                                 <p style={{ fontSize: '0.98rem', lineHeight: 1.7, opacity: 0.82, margin: 0 }}>
-                                    Nexona is a Mumbai software studio that builds custom business apps, ERP, CRM and AI automation for
-                                    Indian companies. Clients own the code from day one. Read our reviews on{' '}
+                                    {post.region === 'US'
+                                        ? 'Nexona is a software studio in Mumbai, India. We build custom software and AI agents, and offer fractional CTO services to US companies. Clients keep their code and data.'
+                                        : 'Nexona is a Mumbai software studio that builds custom business apps, ERP, CRM and AI automation for Indian companies. Clients own the code from day one.'}{' '}
+                                    Read our reviews on{' '}
                                     <a href={GBP_URL} target="_blank" rel="noopener noreferrer" style={quietLink}>Google</a> and{' '}
                                     <a href={CLUTCH_URL} target="_blank" rel="noopener noreferrer" style={quietLink}>Clutch</a>, or see{' '}
                                     <Link href="/projects" style={quietLink}>what we have built</Link>.
@@ -180,7 +185,7 @@ export default function ArticleView({ post }: { post: BlogPost }) {
                                 </aside>
                             )}
 
-                            <BlogCta heading={cta.heading} text={cta.text} />
+                            <BlogCta heading={cta.heading} text={cta.text} region={post.region} />
                         </div>
                     </div>
                 </div>
