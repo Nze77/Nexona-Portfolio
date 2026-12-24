@@ -7,6 +7,7 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
         // Google Sheets, floor utilisation 40% → 70%+. Don't add revenue, a
         // timeline or a quote unless the user supplies them.
         id: 'checkpoint-cafe',
+        updated: '2026-12-09',
         name: 'Checkpoint Cafe',
         client: 'Checkpoint Cafe, Kharghar, Navi Mumbai',
         year: '2026',
@@ -28,6 +29,7 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
     },
     {
         id: '1327',
+        updated: '2026-04-04',
         name: '1327',
         client: '1327',
         year: '2026',
@@ -39,6 +41,7 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
     },
     {
         id: 'dariza',
+        updated: '2026-04-09',
         name: 'Dariza Fabrics',
         client: 'Dariza Fabrics',
         year: '2026',
@@ -50,6 +53,7 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
     },
     {
         id: 'froven',
+        updated: '2026-04-04',
         name: 'FROVEN INNOVATIONS',
         client: 'Froven Commercial Refrigeration',
         year: '2026',
@@ -61,6 +65,7 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
     },
     {
         id: 'agentic-web-assistant',
+        updated: '2026-04-09',
         name: 'Agentic Web Assistant',
         client: 'Amaan',
         year: '2026',
@@ -79,6 +84,7 @@ We transform traditional business websites into intelligent, interactive experie
     },
     {
         id: 'rag-chatbot',
+        updated: '2026-04-10',
         name: 'ENTERPRISE RAG CHATBOT',
         client: 'Personal Portfolio',
         year: '2026',
@@ -89,6 +95,7 @@ We transform traditional business websites into intelligent, interactive experie
     },
     {
         id: 'voice-agent',
+        updated: '2026-11-05',
         name: 'AI Voice Agent',
         client: 'Dialexus',
         year: '2025',
@@ -102,6 +109,7 @@ This AI voice agent is built for high-volume calling without relying on per-call
     },
     {
         id: 'ai-support-hub',
+        updated: '2026-04-09',
         name: 'AI CUSTOMER SUPPORT HUB',
         client: 'Retail & Service Businesses',
         year: '2026',
@@ -112,6 +120,7 @@ This AI voice agent is built for high-volume calling without relying on per-call
     },
     {
         id: 'social-autopilot',
+        updated: '2026-04-09',
         name: 'SOCIAL MEDIA AUTOPILOT',
         client: 'Marketing Agencies & Brands',
         year: '2026',
@@ -122,6 +131,7 @@ This AI voice agent is built for high-volume calling without relying on per-call
     },
     {
         id: 'workflow-connector',
+        updated: '2026-04-09',
         name: 'MULTI-APP WORKFLOW CONNECTOR',
         client: 'Operational Businesses',
         year: '2025',
@@ -132,6 +142,7 @@ This AI voice agent is built for high-volume calling without relying on per-call
     },
     {
         id: 'automated-crm',
+        updated: '2026-04-09',
         name: 'AUTOMATED SALES & CRM',
         client: 'Sales-Driven Organizations',
         year: '2026',
@@ -142,6 +153,7 @@ This AI voice agent is built for high-volume calling without relying on per-call
     },
     {
         id: 'multi-tenant-chat',
+        updated: '2026-04-09',
         name: 'MULTI-TENANT CHAT APPLICATION',
         client: 'Lead Generation Industry',
         year: '2025',
@@ -157,6 +169,7 @@ This AI voice agent is built for high-volume calling without relying on per-call
     },
     {
         id: 'profit-dashboard',
+        updated: '2026-04-09',
         name: 'BUSINESS PROFIT DASHBOARD',
         client: 'Small Business Owners',
         year: '2024',

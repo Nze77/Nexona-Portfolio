@@ -17,6 +17,8 @@ export interface SectionData {
 
 export interface ProjectDetail {
     id: string
+    /** ISO date the page's content last changed. Used as the sitemap lastmod. */
+    updated: string
     name: string
     client: string
     year: string

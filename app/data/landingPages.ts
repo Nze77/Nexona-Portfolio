@@ -75,13 +75,13 @@ export interface LandingPage {
         /** Site-relative path to a 1200x630 share image. Defaults to /logo.png. */
         image?: string
     }
-    /** ISO date (YYYY-MM-DD) the page copy was last materially revised.
-     *  Emitted as `dateModified` on the WebPage node. Freshness is one of the
-     *  heavier re-ranking signals in AI search, and without this the page has
-     *  no machine-readable date at all. Bump it when you rewrite the copy —
-     *  NOT on every deploy, since a date that moves without the content moving
-     *  is the thing Google discounts. */
-    updated?: string
+    /** ISO date (YYYY-MM-DD) the page's visible copy or links last changed.
+     *  Emitted as `dateModified` on the WebPage node and `lastmod` in the
+     *  sitemap. If the page prints its own "Last updated", keep them equal.
+     *  Freshness is one of the heavier re-ranking signals in AI search. Bump it
+     *  when you change the page, NOT on every deploy: a date that moves without
+     *  the content moving is the thing Google discounts. */
+    updated: string
     /** Local-SEO structured data (ProfessionalService schema). */
     business?: LandingPageBusiness
     /** SoftwareApplication structured data. */
@@ -107,7 +107,7 @@ export const LANDING_PAGES: LandingPage[] = [
         slug: 'software-development-agency-mumbai',
         footerGroup: 'local',
         title: 'Software Development Company in Mumbai | Software Agency – Nexona',
-        updated: '2026-10-24',
+        updated: '2026-12-20',
         description:
             'Software development company in Mumbai building custom ERP, CRM, web apps and AI automation for Indian SMEs. You own the code. Book a free scoping call.',
         priority: 0.9,
@@ -151,7 +151,7 @@ export const LANDING_PAGES: LandingPage[] = [
         slug: 'software-development-company-in-navi-mumbai',
         footerGroup: 'local',
         title: 'Software Development Company in Navi Mumbai | Custom Software – Nexona',
-        updated: '2026-10-24',
+        updated: '2026-12-20',
         description:
             'Nexona is a software company in Navi Mumbai building custom software, business management systems and process automation for startups and growing companies — Airoli and Vashi to Belapur, Kharghar and Panvel.',
         priority: 0.9,
@@ -219,6 +219,7 @@ export const LANDING_PAGES: LandingPage[] = [
         // the BUILD cluster (someone who already wants an agent engineered).
         // No shared H1/H2 phrasing, no shared keywords, no shared serviceType.
         slug: 'ai-automation-agency',
+        updated: '2026-12-20',
         footerGroup: 'services',
         title: 'AI Automation Agency | Workflow & Process Automation – Nexona',
         description:
@@ -275,7 +276,7 @@ export const LANDING_PAGES: LandingPage[] = [
         slug: 'ai-automation-company-in-thane',
         footerGroup: 'local',
         title: 'AI Automation Company in Thane | Nexona – 50+ Systems',
-        updated: '2026-09-21',
+        updated: '2026-12-20',
         description:
             'Nexona builds AI automation for Thane businesses — invoice matching, dispatch, WhatsApp enquiries — wired into Tally. 50+ systems shipped, 100% code owned.',
         priority: 0.95,
@@ -341,7 +342,7 @@ export const LANDING_PAGES: LandingPage[] = [
         slug: 'mobile-app-development-company-in-mumbai',
         footerGroup: 'local',
         title: 'Mobile App Development Company in Mumbai | Nexona',
-        updated: '2026-10-24',
+        updated: '2026-12-20',
         description:
             'Mobile app development company in Mumbai building Android and iOS apps in Flutter, React Native and native code. You own the code. Our D2C app lifted AOV 57%.',
         priority: 0.95,
@@ -408,6 +409,7 @@ export const LANDING_PAGES: LandingPage[] = [
         //   ai-agent-development-company → agent/RAG/LLM engineering language
         // Non-geographic, so it supports the city pages rather than competing.
         slug: 'ai-agent-development-company',
+        updated: '2026-11-05',
         footerGroup: 'services',
         title: 'AI Agent Development Company | Custom AI Agents – Nexona',
         description:
@@ -455,6 +457,7 @@ export const LANDING_PAGES: LandingPage[] = [
         // operations systems for startups and SMEs. Non-geographic, so it
         // supports the city pages rather than competing with them.
         slug: 'business-management-software-development',
+        updated: '2026-12-20',
         footerGroup: 'services',
         title: 'Business Management Software Development Company | Nexona',
         description:
@@ -504,6 +507,7 @@ export const LANDING_PAGES: LandingPage[] = [
     },
     {
         slug: 'college-erp',
+        updated: '2026-09-26',
         footerGroup: 'solutions',
         title: 'Custom College & School ERP Software Development | Nexona',
         description:
@@ -544,7 +548,7 @@ export const LANDING_PAGES: LandingPage[] = [
             'Mumbai team building custom ERP, MES, inventory and production software for Indian manufacturers. Built from scratch. All modules from ₹58,000.',
         priority: 0.9,
         navLabel: 'Manufacturing ERP',
-        updated: '2026-10-24',
+        updated: '2026-12-20',
         keywords: [
             'custom manufacturing ERP software development company India',
             'manufacturing ERP development company Mumbai',
@@ -1089,6 +1093,7 @@ export const LANDING_PAGES: LandingPage[] = [
     },
     {
         slug: 'customer-retention-management-software',
+        updated: '2026-12-20',
         footerGroup: 'solutions',
         title: 'Customer Retention Management Software - Reduce Churn, Keep Customers',
         description:
@@ -1225,7 +1230,7 @@ export const LANDING_PAGES: LandingPage[] = [
         hreflang: FRACTIONAL_CTO_HREFLANG,
         footerGroup: 'services',
         title: 'Fractional CTO as a Service | Nexona Labs',
-        updated: '2026-09-19',
+        updated: '2026-09-26',
         description:
             'Senior tech leadership without the full-time hire. Architecture, AI strategy, engineering leadership and technical due diligence, on a monthly retainer.',
         priority: 0.9,

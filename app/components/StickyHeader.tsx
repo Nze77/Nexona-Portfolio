@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { AnimatePresence } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -23,13 +24,15 @@ interface ServiceLink {
     name: string
     /** Omit to open the contact overlay instead of navigating. */
     href?: string
+    /** Used instead of `href` on /us/ pages, so US visitors stay on the US page. */
+    usHref?: string
     /** Renders this entry as a submenu parent instead of a plain link. */
     children?: { name: string; href: string }[]
 }
 
 // Entries without an href have no landing page yet, so they open the contact
 // overlay until there's somewhere better to send them.
-const SERVICES: ServiceLink[] = [
+const SERVICE_LINKS: ServiceLink[] = [
     {
         name: 'Custom ERP',
         href: '/erp-systems-for-manufacturers',
@@ -54,6 +57,7 @@ const SERVICES: ServiceLink[] = [
     { name: 'Mobile App Development', href: '/mobile-app-development-company-in-mumbai' },
     { name: 'Website Development' },
     { name: 'Automations', href: '/ai-automation-agency' },
+    { name: 'Fractional CTO', href: '/fractional-cto-as-a-service', usHref: '/us/fractional-cto-services' },
 ]
 
 const navItemStyle: React.CSSProperties = {
@@ -79,6 +83,9 @@ export default function StickyHeader({
      *  overlay (used by landing pages that have their own lead popup). */
     onContactClick?: () => void
 }) {
+    const onUsPage = usePathname()?.startsWith('/us/') ?? false
+    const services = SERVICE_LINKS.map((s) => (onUsPage && s.usHref ? { ...s, href: s.usHref } : s))
+
     const headerRef = useRef<HTMLElement>(null)
     const dividerRef = useRef<HTMLDivElement>(null)
     const [menuOpen, setMenuOpen] = useState(false)
@@ -362,7 +369,7 @@ export default function StickyHeader({
                                             boxShadow: '0 12px 32px rgba(0,0,0,0.25)',
                                         }}
                                     >
-                                        {SERVICES.map((service, i) => {
+                                        {services.map((service, i) => {
                                             const rowStyle: React.CSSProperties = {
                                                 display: 'block',
                                                 padding: '0.7rem 1.25rem',
@@ -583,10 +590,11 @@ export default function StickyHeader({
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
-                    justifyContent: 'center',
+                    // The list overflows a short phone screen. 'safe' stops centering from
+                    // pushing the top rows out of scroll reach; 7rem clears the header.
+                    justifyContent: 'safe center',
                     gap: '2rem',
-                    // The list is long enough now to overflow a short phone screen.
-                    padding: '5rem 1.5rem',
+                    padding: '7rem 1.5rem',
                     overflowY: 'auto',
                     opacity: menuOpen ? 1 : 0,
                     pointerEvents: menuOpen ? 'auto' : 'none',
@@ -654,14 +662,14 @@ export default function StickyHeader({
                             // part of the same collapse, so a shut panel adds nothing
                             // to the spacing between SERVICES and PROJECTS. The cap
                             // has to grow for the nested accordion or it clips.
-                            maxHeight: mobileServicesOpen ? (mobileSubOpen ? '34rem' : '22rem') : 0,
+                            maxHeight: mobileServicesOpen ? (mobileSubOpen ? '36rem' : '26rem') : 0,
                             paddingTop: mobileServicesOpen ? '1.25rem' : 0,
                             opacity: mobileServicesOpen ? 1 : 0,
                             overflow: 'hidden',
                             transition: 'max-height 0.35s ease, padding-top 0.35s ease, opacity 0.25s ease',
                         }}
                     >
-                        {SERVICES.map((service) => {
+                        {services.map((service) => {
                             const itemStyle: React.CSSProperties = {
                                 fontSize: '1.05rem',
                                 fontWeight: 500,
@@ -777,7 +785,7 @@ export default function StickyHeader({
 
                 {NAV_LINKS.map((link, i) => {
                     // Continue the stagger after the services block above.
-                    const delay = (SERVICES.length + 1 + i) * 0.06
+                    const delay = (services.length + 1 + i) * 0.06
                     const linkStyle: React.CSSProperties = {
                         fontSize: '1.5rem',
                         fontWeight: 600,
