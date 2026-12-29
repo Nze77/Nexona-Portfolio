@@ -10,6 +10,7 @@
 
 import type { BlogBlock, BlogPost } from './types'
 import { BUSINESS_EMAIL, BUSINESS_PHONE_DISPLAY } from '../../lib/constants'
+import { POST as WEBSITE_COST_INDIA } from './website-development-cost-in-india'
 import { POST as MANAGE_AND_SCALE_EVENT_BUSINESS } from './how-to-manage-and-scale-an-event-management-business'
 import { POST as READY_MADE_VS_CUSTOM_DMS } from './ready-made-vs-custom-distributor-management-system'
 import { POST as BUSINESS_APP_COST_INDIA } from './business-app-development-cost-in-india'
@@ -26,6 +27,7 @@ export type { BlogBlock, BlogPost, BlogFaqItem } from './types'
 
 /** Newest first. */
 export const BLOG_POSTS: BlogPost[] = [
+    WEBSITE_COST_INDIA,
     HIRE_FRACTIONAL_CTO,
     RECRUITMENT_TRACKER,
     MANPOWER_QUOTATION_FORMAT,

@@ -307,12 +307,11 @@ export default function HomePage() {
                     }}
                 />
 
-                {/* Left — floating, mouse-reactive artwork */}
-                <motion.div
-                    initial={{ opacity: 0, x: -60, scale: 0.92 }}
-                    animate={{ opacity: 1, x: 0, scale: 1 }}
-                    transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-                    className="hero-art"
+                {/* Left — floating, mouse-reactive artwork. The hero enters with CSS
+                    (globals.css), never from opacity 0 via framer-motion: that hid
+                    it until the JavaScript ran, which is what made LCP 7 seconds. */}
+                <div
+                    className="hero-art hero-enter-left"
                     style={{
                         position: 'relative',
                         justifySelf: 'center',
@@ -338,19 +337,15 @@ export default function HomePage() {
                             alt="Custom software and AI solutions"
                             fill
                             priority
-                            quality={100}
-                            unoptimized
-                            sizes="(max-width: 900px) 80vw, 40vw"
+                            fetchPriority="high"
+                            sizes="(max-width: 900px) min(88vw, 620px), min(42vw, 620px)"
                             style={{ objectFit: 'contain' }}
                         />
                     </motion.div>
-                </motion.div>
+                </div>
 
                 {/* Right - copy block (slightly right of center) */}
-                <motion.div
-                    variants={stagger}
-                    initial="hidden"
-                    animate="visible"
+                <div
                     className="hero-copy"
                     style={{
                         position: 'relative',
@@ -359,8 +354,8 @@ export default function HomePage() {
                         paddingLeft: 'clamp(0px, 4vw, 64px)',
                     }}
                 >
-                    <motion.h1
-                        variants={fadeUp}
+                    <h1
+                        className="hero-enter-up"
                         style={{
                             fontFamily: 'var(--font-montserrat), sans-serif',
                             fontWeight: 800,
@@ -371,11 +366,10 @@ export default function HomePage() {
                         }}
                     >
                         Custom Software and AI solutions
-                    </motion.h1>
+                    </h1>
 
-                    <motion.p
-                        variants={fadeUp}
-                        custom={0.12}
+                    <p
+                        className="hero-enter-up"
                         style={{
                             marginTop: '1.5rem',
                             fontSize: 'clamp(1rem, 1.4vw, 1.15rem)',
@@ -387,9 +381,9 @@ export default function HomePage() {
                     >
                         We help businesses outsource Software, AI to help them with SOPs,
                         Enterprise Management systems, and process/AI automation
-                    </motion.p>
+                    </p>
 
-                    <motion.div variants={fadeUp} custom={0.24} style={{ marginTop: '2.5rem' }}>
+                    <div className="hero-enter-up" style={{ marginTop: '2.5rem' }}>
                         <button
                             type="button"
                             onClick={() => setContactOpen(true)}
@@ -401,8 +395,8 @@ export default function HomePage() {
                                 →
                             </span>
                         </button>
-                    </motion.div>
-                </motion.div>
+                    </div>
+                </div>
             </section>
 
             {/* ──────────────── Trusted by (client logos) ──────────────── */}
@@ -924,9 +918,6 @@ export default function HomePage() {
                         text-align: center;
                         gap: 1rem !important;
                         padding-top: 1rem !important;
-                    }
-                    .hero-art {
-                        max-width: 340px !important;
                     }
                     .hero-copy {
                         justify-self: center !important;

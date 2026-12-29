@@ -123,6 +123,29 @@ body {
     scrollbar-width: none;
   }
 }
+/* Homepage hero entrance. Movement only, no opacity: the text has to be readable
+   on the very first paint, before any JavaScript arrives. */
+@keyframes hero-enter-up {
+  from { transform: translateY(24px); }
+  to { transform: none; }
+}
+@keyframes hero-enter-left {
+  from { transform: translateX(-32px) scale(0.96); }
+  to { transform: none; }
+}
+.hero-enter-up {
+  animation: hero-enter-up 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-enter-left {
+  animation: hero-enter-left 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter-up,
+  .hero-enter-left {
+    animation: none;
+  }
+}
+
 /* Floating WhatsApp button bob */
 @keyframes whatsapp-float {
   0%, 100% { transform: translateY(0); }
@@ -200,4 +223,26 @@ body {
   padding: 0.05em 0.35em;
   border-radius: 3px;
   background: rgba(46, 42, 38, 0.08);
+}
+
+/* First screen of AgencyLandingPage. CSS rather than JS so phones get it on first paint. */
+.landing-hero {
+  padding: 7rem 8% 4rem;
+}
+
+.landing-hero-points {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .landing-hero {
+    padding: 4rem 5% 3rem;
+  }
+
+  .landing-hero-points {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
 }

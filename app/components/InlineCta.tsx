@@ -12,7 +12,7 @@ import { DARK, SAND, HELVETICA, BUSINESS_EMAIL, BUSINESS_PHONE, BUSINESS_PHONE_D
  *  they also reach crawlers and get repeated by answer engines. */
 export default function InlineCta({ heading, text, buttonLabel, region }: { heading: string; text: string; buttonLabel: string; region?: 'US' }) {
     const [open, setOpen] = useState(false)
-    const waText = encodeURIComponent(`Hi Nexona, I'd like an estimate for a business app. (${heading})`)
+    const waText = encodeURIComponent(`Hi Nexona, I'd like an estimate. (${heading})`)
 
     return (
         <aside

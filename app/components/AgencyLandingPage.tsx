@@ -33,7 +33,8 @@ import {
 } from './LandingBlocks'
 
 /* Layout for the people-supply cluster (recruitment, overseas, home healthcare,
-   maid, staffing and Mumbai placement agency pages). Each page's content.ts holds
+   maid, staffing and Mumbai placement agency pages) and the two website development
+   pages. Each page's content.ts holds
    an ordered list of sections, so the order and the depth differ per page while
    the styling stays in one place. Strings accept the blog inline syntax:
    **bold** and [text](/href). FAQ answers must be plain text: they double as
@@ -246,8 +247,9 @@ export default function AgencyLandingPage({ content, faq }: { content: AgencyPag
         <main style={{ backgroundColor: DARK, color: TEXT, fontFamily: INTER }}>
             <LandingHeader theme="dark" onContactClick={openContact} />
 
-            {/* Hero */}
-            <section data-theme="dark" style={{ padding: isMobile ? '4rem 5% 3rem' : '7rem 8% 4rem' }}>
+            {/* Hero. Its phone layout lives in globals.css, not isMobile: isMobile is only
+                known after JS runs, so using it here makes the first screen jump on phones. */}
+            <section data-theme="dark" className="landing-hero">
                 <div style={{ maxWidth: '1100px' }}>
                     <nav aria-label="Breadcrumb" style={{ fontSize: '0.8rem', opacity: 0.55, marginBottom: '1.25rem' }}>
                         <Link href="/" style={{ color: 'inherit' }}>Home</Link>
@@ -274,9 +276,9 @@ export default function AgencyLandingPage({ content, faq }: { content: AgencyPag
                     <p style={{ ...LEAD, marginTop: '1.75rem', maxWidth: '740px', opacity: 0.88 }}>{content.intro}</p>
                     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center', marginTop: '2.25rem' }}>
                         <button type="button" onClick={openContact} style={CTA}>{content.cta}</button>
-                        <a href={content.anchor.href} style={{ ...INLINE_LINK, fontSize: '0.92rem' }}>{content.anchor.label}</a>
+                        <Link href={content.anchor.href} style={{ ...INLINE_LINK, fontSize: '0.92rem' }}>{content.anchor.label}</Link>
                     </div>
-                    <dl style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(4, 1fr)', gap: isMobile ? '1.25rem' : '2rem', margin: '3.5rem 0 0', maxWidth: '1000px' }}>
+                    <dl className="landing-hero-points" style={{ margin: '3.5rem 0 0', maxWidth: '1000px' }}>
                         {content.points.map((s) => (
                             <div key={s.label} style={{ borderTop: `1px solid ${LINE}`, paddingTop: '0.9rem' }}>
                                 <dt style={{ fontFamily: MONTSERRAT, fontSize: 'clamp(1.2rem, 2.2vw, 1.7rem)', fontWeight: 800, letterSpacing: '-0.02em' }}>{s.value}</dt>

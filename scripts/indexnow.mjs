@@ -16,6 +16,10 @@ const KEY = 'e69bf3f700ee41ba93a51bb5a4e92228'
 
 // Pages changed with the cost guides and the DMS merge (2026-11-01).
 const DEFAULT_PATHS = [
+    // 2026-12-29: website development cluster, 2 landing pages + cost guide.
+    '/website-development-services',
+    '/website-development-company-in-mumbai',
+    '/blogs/website-development-cost-in-india',
     // 2026-12-23: first US page, plus its India counterpart (hreflang added).
     '/us/fractional-cto-services',
     '/fractional-cto-as-a-service',

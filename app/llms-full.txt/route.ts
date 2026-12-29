@@ -5,6 +5,8 @@ import { BLOG_POSTS, postPath, postToMarkdown } from '../data/blogs'
 import { REVIEWS, reviewToMarkdown } from '../data/reviews'
 import { SITE_URL, BUSINESS_ADDRESS } from '../lib/constants'
 
+import { FAQ_ITEMS as WEBSITE_DEV_FAQ } from '../(landing)/website-development-services/content'
+import { FAQ_ITEMS as WEBSITE_MUMBAI_FAQ } from '../(landing)/website-development-company-in-mumbai/content'
 import { FAQ_ITEMS as AI_AUTOMATION_AGENCY_FAQ } from '../(landing)/ai-automation-agency/content'
 import { FAQ_ITEMS as AI_AGENT_DEV_FAQ } from '../(landing)/ai-agent-development-company/content'
 import { FAQ_ITEMS as BUSINESS_MGMT_SOFTWARE_FAQ } from '../(landing)/business-management-software-development/content'
@@ -47,6 +49,8 @@ interface FaqItem {
 
 /** FAQ content per landing-page slug. Add a line when adding a landing page. */
 const FAQ_BY_SLUG: Record<string, FaqItem[]> = {
+    'website-development-services': WEBSITE_DEV_FAQ,
+    'website-development-company-in-mumbai': WEBSITE_MUMBAI_FAQ,
     'ai-automation-agency': AI_AUTOMATION_AGENCY_FAQ,
     'ai-agent-development-company': AI_AGENT_DEV_FAQ,
     'business-management-software-development': BUSINESS_MGMT_SOFTWARE_FAQ,

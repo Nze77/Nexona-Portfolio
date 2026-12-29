@@ -104,10 +104,121 @@ const FRACTIONAL_CTO_HREFLANG = {
 
 export const LANDING_PAGES: LandingPage[] = [
     {
+        // Owns "website development services" (5,400/mo IN, SD 21) and the
+        // no-city "website development company" (9,900/mo, SD 31 to 47), plus the
+        // India and custom-website variants. Ubersuggest, Dec 2026. Disjoint from
+        // website-development-company-in-mumbai, which owns every "in Mumbai"
+        // website query. /blogs/website-development-cost-in-india owns "cost".
+        // Price: "from ₹21,800" (user, 2026-12-29). No client names on the page.
+        slug: 'website-development-services',
+        footerGroup: 'services',
+        title: 'Website Development Services in India | Custom Coded – Nexona',
+        updated: '2026-12-29',
+        description:
+            'Website development services in India, custom coded for the fastest load times. From ₹21,800, live in 4 to 8 weeks, and you own the code.',
+        priority: 0.95,
+        navLabel: 'Website Development',
+        keywords: [
+            'website development services',
+            'website development company',
+            'web development company',
+            'company website development',
+            'website development services in India',
+            'website development company in India',
+            'web development company in India',
+            'website development agency',
+            'custom website development',
+            'custom website development services',
+            'custom website development company',
+            'best website development company in India',
+            'Next.js website development',
+            'website development for small business',
+        ],
+        og: {
+            title: 'Website Development Services in India | From ₹21,800',
+            description:
+                'Custom-coded websites built for the fastest load times. Written price, 4 to 8 weeks, and the code is yours.',
+        },
+        business: {
+            areaServedCity: 'Mumbai',
+            serviceType: [
+                'Website Development',
+                'Custom Website Development',
+                'Website Design',
+                'Website Redesign',
+            ],
+            startingPrice: { amount: 21800, currency: 'INR' },
+        },
+    },
+    {
+        // LOCAL page of the website cluster. Owns "website development company in
+        // mumbai" (2,900/mo, SD 25), "web development company in mumbai" (1,900),
+        // "website design / designing company in mumbai" (1,900 each) and "website
+        // designer in mumbai" (1,600). Ubersuggest, Dec 2026. The Navi Mumbai page
+        // keeps "web development company Navi Mumbai"; the software agency page
+        // keeps "web application development Mumbai".
+        // Price: "from ₹21,800" (user, 2026-12-29). No client names on the page.
+        slug: 'website-development-company-in-mumbai',
+        footerGroup: 'local',
+        title: 'Website Development Company in Mumbai | From ₹21,800 – Nexona',
+        updated: '2026-12-29',
+        description:
+            'Website development company in Mumbai. Custom-coded websites from ₹21,800, built for the fastest load times and live in 4 to 8 weeks. Free 30-minute call.',
+        priority: 0.95,
+        navLabel: 'Website Development Mumbai',
+        keywords: [
+            'website development company in Mumbai',
+            'web development company in Mumbai',
+            'website design company in Mumbai',
+            'website designing company in Mumbai',
+            'web design company in Mumbai',
+            'website designer in Mumbai',
+            'website developer in Mumbai',
+            'website development in Mumbai',
+            'website development Mumbai',
+            'best website development company in Mumbai',
+            'top website design company in Mumbai',
+            'website redesign Mumbai',
+            'website design company in Thane',
+        ],
+        og: {
+            title: 'Website Development Company in Mumbai | From ₹21,800',
+            description:
+                'Design and custom code from one Mumbai team. Eight questions to ask any agency before you pay an advance.',
+        },
+        business: {
+            areaServedCity: 'Mumbai',
+            // All named in the "Where we work" section of the page.
+            alsoServed: [
+                'Andheri',
+                'Goregaon',
+                'Malad',
+                'Borivali',
+                'Vasai',
+                'Virar',
+                'Lower Parel',
+                'Worli',
+                'Bandra Kurla Complex',
+                'Fort',
+                'Powai',
+                'Mulund',
+                'Thane',
+            ],
+            serviceType: [
+                'Website Development',
+                'Website Design',
+                'Website Redesign',
+                'Landing Page Development',
+                'Product Catalogue Websites',
+            ],
+            startingPrice: { amount: 21800, currency: 'INR' },
+        },
+    },
+    {
         slug: 'software-development-agency-mumbai',
         footerGroup: 'local',
         title: 'Software Development Company in Mumbai | Software Agency – Nexona',
-        updated: '2026-12-20',
+        updated: '2026-12-29',
         description:
             'Software development company in Mumbai building custom ERP, CRM, web apps and AI automation for Indian SMEs. You own the code. Book a free scoping call.',
         priority: 0.9,
@@ -342,7 +453,7 @@ export const LANDING_PAGES: LandingPage[] = [
         slug: 'mobile-app-development-company-in-mumbai',
         footerGroup: 'local',
         title: 'Mobile App Development Company in Mumbai | Nexona',
-        updated: '2026-12-20',
+        updated: '2026-12-29',
         description:
             'Mobile app development company in Mumbai building Android and iOS apps in Flutter, React Native and native code. You own the code. Our D2C app lifted AOV 57%.',
         priority: 0.95,

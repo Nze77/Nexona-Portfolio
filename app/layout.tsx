@@ -4,11 +4,15 @@ import { GoogleTagManager } from '@next/third-parties/google'
 import VisitorTracker from './components/VisitorTracker'
 import WhatsAppFloat from './components/WhatsAppFloat'
 import SiteJsonLd from './components/SiteJsonLd'
+import StyledJsxRegistry from './components/StyledJsxRegistry'
 import './globals.css'
 
 const syne = Syne({
   subsets: ['latin'],
   variable: '--font-syne',
+  // Only the CSS fallback on <body>, which every page overrides with Montserrat.
+  // Preloading it cost 34 KB ahead of the hero for text that never uses it.
+  preload: false,
   weight: ['400', '500', '600', '700', '800'],
 })
 
@@ -57,10 +61,12 @@ export default function RootLayout({
         <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GA_ID} />
       )}
       <body className="antialiased" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
-        <SiteJsonLd />
-        <VisitorTracker />
-        {children}
-        <WhatsAppFloat />
+        <StyledJsxRegistry>
+          <SiteJsonLd />
+          <VisitorTracker />
+          {children}
+          <WhatsAppFloat />
+        </StyledJsxRegistry>
       </body>
     </html>
   )
